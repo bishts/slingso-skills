@@ -1,6 +1,6 @@
 # Harnesses
 
-Where the Slingso skill runs, and what each assistant needs. An assistant counts as
+Where the Slingso skill runs, and what each assistant needs. Since 0.6.0 the MCP serves the skill as its guide (`get_guide`), so connecting is the whole install; the Skill column is the optional install. An assistant counts as
 supported once the whole loop works in it: connect, sign in, `slingso init`, a monitor
 run in the browser, the result on the Slingso dashboard.
 

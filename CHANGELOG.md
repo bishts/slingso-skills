@@ -3,6 +3,15 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.0 (2026-12-02)
+
+Needs the Slingso MCP server with `get_guide` (deployed with this tag).
+
+- The MCP alone is the whole install. The server serves this skill as a tool, `get_guide`: no topic returns the core guide, a command's topic its reference. Its instructions and `get_session` tell an assistant without the skill to read it first. Every assistant calls tools; few read MCP resources or SEP-2640 skills on their own.
+- The setup prompt is one step per assistant: connect the MCP and sign in. No plugin, zip or skills folder. The Claude plugin and the release zip stay, optional, for slash commands.
+- The core skill and `tools.md` name `get_guide`; `status` and the update prompt say there is nothing to update when the guide comes from the MCP.
+- Eval mocks: `_tools.json` is the server's `tools/list` again (61 tools, with `get_guide`), and a `get_guide` mock; `stale-skill-version` stays one version ahead (0.7.0).
+
 ## 0.5.7 (2026-11-17)
 
 - Extraction reads ads. An answer's sponsored placement is part of the shelf: what it shows is a row after the answer's own, marked `source: "ad"` (a product the answer also recommends is one row, `source: "both"`), never the top pick; stores named only in the ad go in `ad_retailers`; the ad stays in the recorded answer. The served schema carries the field and the rule, and a row without `source` still records.

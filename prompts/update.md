@@ -1,6 +1,6 @@
 Update my Slingso skill in this assistant to the latest version. Keep my Slingso MCP and sign-in as they are, and don't run any checks or look for opportunities while you do it.
 
-1. Work out how Slingso was installed here: the Claude Code plugin (marketplace `slingso`), a plugin added in Customize (Cowork, claude.ai, the Claude desktop app), or a skill folder copied by hand.
+1. Work out how Slingso was installed here. If it is only the Slingso MCP (no Slingso skill or plugin installed; the guide comes from its get_guide tool), there is nothing to update: say so in one line and stop. Otherwise: the Claude Code plugin (marketplace `slingso`), a plugin added in Customize (Cowork, claude.ai, the Claude desktop app), or a skill folder copied by hand.
 
 2. Update it the matching way:
    - Claude Code plugin: run `/plugin marketplace update slingso`, then update the slingso plugin from `/plugin` (Installed tab), then start a new session so the new version loads.

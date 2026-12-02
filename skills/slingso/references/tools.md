@@ -1,6 +1,6 @@
 # Slingso tools
 
-Every tool is on the Slingso MCP and takes `workspace` (the workspace code), except `get_session`. Names may carry a client prefix (`mcp__slingso__get_session`, `slingso:get_session`). If the server lists a slightly different name for the same job, use the server's name.
+Every tool is on the Slingso MCP and takes `workspace` (the workspace code), except `get_guide` and `get_session`. Names may carry a client prefix (`mcp__slingso__get_session`, `slingso:get_session`). If the server lists a slightly different name for the same job, use the server's name.
 
 Responses are `{ data, message?, noop? }`. `noop: true` means it was already done; treat it as success. Errors are `{ error: { code, message } }`; the message says how to fix it.
 
@@ -8,6 +8,7 @@ Responses are `{ data, message?, noop? }`. `noop: true` means it was already don
 
 | Tool | Use | Returns |
 |---|---|---|
+| `get_guide` | only without the skill installed: once at the start (no topic), then a command's topic before acting on it (`topics`: up to 6, e.g. `["check", "browser", "extract"]`) | this guide, or the references asked for |
 | `get_session` | first call of every session | `user` (with `utc_offset`, null until given), `default_workspace`, `workspaces[]` (code, name, role, plan, `setup_state`), `markets[]` (`code`, `label`), `plans[]` (`name`, `display_name`, `tagline`, `price_monthly_usd`, `checkout`, `for`, `includes`, and `price_per_run_usd` for server checks), `server_addon` (`price_per_run_usd`, `analyse_every_days`, `analyse_min_answers`, `includes`: present as written), `start_url`, `server_version`, `loader_min_version` |
 | `set_default_workspace` | `switch` | the new default |
 | `workspace_create` | no workspace yet: `geo?`; every workspace starts on Free | the workspace (code, name, role, plan, `setup_state`) |

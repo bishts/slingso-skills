@@ -17,16 +17,17 @@ Five lines at most:
 - Plan: `plan.display_name`.
 - Setup: done, or "Step N of M: <current step>".
 - Checks: AI Shopping Channels, cadence, next check, and who checks: "Autopilot is on: Slingso checks and finds your opportunities" when `schedule.server_checks` is on, else "your AI assistant checks".
-- Versions: this skill `0.5.7`, the oldest Slingso accepts (`loader_min_version`), the contract version the workspace is pinned to (`skill_version`, or "current").
+- Versions: this skill `0.6.0` (or "served by Slingso" when read from `get_guide`), the oldest Slingso accepts (`loader_min_version`), the contract version the workspace is pinned to (`skill_version`, or "current").
 
 ## Updating the skill
 
-When `loader_min_version` is newer than `0.5.7`, or a response says an update is required:
+When `loader_min_version` is newer than `0.6.0`, or a response says an update is required:
 
 The routes are the ones in [prompts/update.md](https://github.com/bishts/slingso-skills/blob/main/prompts/update.md):
 
 | Where Slingso is installed | Update |
 |---|---|
+| Only the Slingso MCP (the guide comes from `get_guide`) | nothing to update: the guide is always current; start a new chat |
 | Claude Code plugin (marketplace `slingso`) | `/plugin marketplace update slingso`, then update the slingso plugin from `/plugin` (Installed tab), then start a new session |
 | A plugin added in Customize (Cowork, claude.ai, the Claude desktop app) | Customize → Plugins, find the Slingso marketplace, Check for updates (or turn on Sync automatically) |
 | A skill folder (copied in by hand or from the release zip) | replace the `slingso` folder with `skills/slingso` from the latest release (https://github.com/bishts/slingso-skills/releases), and any Slingso command folders beside it (`init`, `check`, …) with theirs; ask before overwriting files the user edited |

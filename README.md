@@ -2,12 +2,13 @@
 
 The opinionated AI Shopping Channel Manager for e-commerce brands, in your favorite AI assistant. See what ChatGPT, Google AI Mode, Google AI Overviews and Gemini tell your shoppers. Get the opportunities that matter most, and see what improved after you act.
 
+Add the Slingso MCP to your assistant as a remote server, sign in, then say **slingso init**:
+
 ```text
-/plugin marketplace add bishts/slingso-skills
-/plugin install slingso@slingso
+https://agents.slingso.com/mcp
 ```
 
-Then say **slingso init**.
+The MCP brings the skill with it (its `get_guide` tool), so there is nothing else to install. Or paste [prompts/setup.md](prompts/setup.md) and your assistant does it.
 
 ## What it does
 
@@ -64,24 +65,25 @@ Also: `status`, `switch`, `invite` and `help` (`slingso help` lists them all).
 
 ## Install
 
-Every install has two parts: the **MCP** (`https://agents.slingso.com/mcp`, where your record lives) and the **skill** (how your assistant does the work). The Claude plugin carries both.
+Connecting the **MCP** (`https://agents.slingso.com/mcp`) is the whole install: it holds your record and serves the skill as its guide (`get_guide`). Installing the skill itself is optional, for slash commands and offline reading; the Claude plugin below carries both.
+
+### Any assistant
+
+Paste [prompts/setup.md](prompts/setup.md) into your assistant. It connects what it can and walks you through the rest.
 
 ### Claude Code
 
 ```text
-/plugin marketplace add bishts/slingso-skills
-/plugin install slingso@slingso
+claude mcp add --transport http --scope user slingso https://agents.slingso.com/mcp
 ```
 
-Run `/mcp` and sign in to Slingso. Checks run in Playwright when it is one of your MCP servers (`claude mcp add playwright -- npx -y @playwright/mcp@0.0.83 --isolated`; it needs Node.js), else in Claude in Chrome, or you paste the answers.
+Run `/mcp` and sign in to Slingso. Optional, for `/slingso:check` and the other slash commands: `/plugin marketplace add bishts/slingso-skills`, then `/plugin install slingso@slingso`. Checks run in Playwright when it is one of your MCP servers (`claude mcp add playwright -- npx -y @playwright/mcp@0.0.83 --isolated`; it needs Node.js), else in Claude in Chrome, or you paste the answers.
 
 ### Claude desktop (Cowork and chat)
 
-**Customize** → **Plugins** → **Add** → **Add marketplace**, enter `bishts/slingso-skills`, install "slingso", then connect it from the plugin's Connectors tab. Checks run in the built-in browser, or in Playwright when it is one of your MCP servers.
+**Customize** → **Connectors** → **Add custom connector**, name it Slingso, enter `https://agents.slingso.com/mcp`, then connect and sign in. Checks run in the built-in browser, or in Playwright when it is one of your MCP servers.
 
-### Any other assistant
-
-Paste [prompts/setup.md](prompts/setup.md) into your assistant. It installs what it can and walks you through the rest. A skills folder needs only `skills/slingso` (the release zip); the command folders beside it are optional shortcuts.
+A skills folder (optional) needs only `skills/slingso` (the release zip); the command folders beside it are optional shortcuts.
 
 ## Tested in
 
