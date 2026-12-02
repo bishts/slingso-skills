@@ -69,7 +69,7 @@ Connecting the **MCP** (`https://agents.slingso.com/mcp`) is the whole install: 
 
 ### Any assistant
 
-Paste [prompts/setup.md](prompts/setup.md) into your assistant. It connects what it can and walks you through the rest.
+Paste [prompts/setup.md](prompts/setup.md) into your assistant. It gives only what your assistant can't find out itself (the server, its URL, transport and sign-in); your assistant connects Slingso itself, or tells you the steps in its own app.
 
 ### Claude Code
 
@@ -81,7 +81,7 @@ Run `/mcp` and sign in to Slingso. Optional, for `/slingso:check` and the other 
 
 ### Claude desktop (Cowork and chat)
 
-**Customize** → **Connectors** → **Add custom connector**, name it Slingso, enter `https://agents.slingso.com/mcp`, then connect and sign in. Checks run in the built-in browser, or in Playwright when it is one of your MCP servers.
+Add `https://agents.slingso.com/mcp` as a custom connector and sign in (or paste the setup prompt). Checks run in the built-in browser, or in Playwright when it is one of your MCP servers.
 
 A skills folder (optional) needs only `skills/slingso` (the release zip); the command folders beside it are optional shortcuts.
 

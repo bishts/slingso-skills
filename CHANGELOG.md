@@ -8,7 +8,7 @@ and the release tag.
 Needs the Slingso MCP server with `get_guide` (deployed with this tag).
 
 - The MCP alone is the whole install. The server serves this skill as a tool, `get_guide`: no topic returns the core guide, a command's topic its reference. Its instructions and `get_session` tell an assistant without the skill to read it first. Every assistant calls tools; few read MCP resources or SEP-2640 skills on their own.
-- The setup prompt is one step per assistant: connect the MCP and sign in. No plugin, zip or skills folder. The Claude plugin and the release zip stay, optional, for slash commands.
+- The setup prompt gives only what an assistant can't find out itself (the MCP's name, URL, transport and sign-in) and leaves how to add it to the assistant: no per-assistant steps, plugin, zip or skills folder. The Claude plugin and the release zip stay, optional, for slash commands.
 - The core skill and `tools.md` name `get_guide`; `status` and the update prompt say there is nothing to update when the guide comes from the MCP.
 - Eval mocks: `_tools.json` is the server's `tools/list` again (61 tools, with `get_guide`), and a `get_guide` mock; `stale-skill-version` stays one version ahead (0.7.0).
 
