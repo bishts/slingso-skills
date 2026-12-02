@@ -3,6 +3,16 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.1 (2026-12-03)
+
+Needs the Slingso server whose extraction contract takes `entities` and `ad_url` (deployed with this tag). An older server ignores them.
+
+- A check records links. Every link is read from the page (the target, not the text shown), never guessed: each product's own page (`url`), each cited source with its title and full link in `citations`, and on an ad row the link behind the ad in `ad_url`. An ad's link is never clicked or opened; Slingso follows it.
+- `entities`: each brand on a product row and each store, with its own site and how it was found (`answer`, `search`, `none`). The row goes with what the answer links; `observations_create` rejects it naming the brands and stores Slingso doesn't know, and only those are looked up (a web search) and the row sent again, once. No web search: found `none`.
+- Extraction fills every field the served schema lists, each list item in the entry shape the schema gives, and follows the schema's glossary and rules instead of restating them.
+- `answer` is the text as shown, in full, never summarised or shortened. `captured_at` is the real time, or left out.
+- Eval mocks: `_tools.json` is the server's `tools/list` again (`observations_create`, `get_extraction_schema`); the stand-in schema carries `entities` and `ad_url`. New eval `extraction-links-resend`; `extraction-ranked-with-ad` checks `ad_url`.
+
 ## 0.6.0 (2026-12-02)
 
 Needs the Slingso MCP server with `get_guide` (deployed with this tag).

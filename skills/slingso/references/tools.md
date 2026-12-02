@@ -45,7 +45,7 @@ Plan names: `diy_free` (Free), `diy_paid` (Starter), `diy_paid_autopilot` (Growt
 |---|---|---|
 | `get_monitor_plan` | what is due | `runs_on` (`your_assistant` or `server`), `assistants`, `cadence`, `next_run_at`, `schema_version`, `key_attributes` (`version`, `brand[]`, `products{id: []}`), `items[]` (`scenario_id`, `product_id`, `stage`, `assistant`, `geo`, `query`) |
 | `claim_work` | open or resume the run | `run_id`, `lease_token`, `resumed`, `lease_expires_at`, `done[]` (`scenario_id`, `assistant`) |
-| `observations_create` | `{ lease_token, items }`, up to 25; each item echoes `key_attributes_version` | `accepted[]`, `rejected[]` with reasons, `lease_expires_at` |
+| `observations_create` | `{ lease_token, items }`, up to 25; each item echoes `key_attributes_version`; `captured_at` optional (the real time, or left out) | `accepted[]`, `rejected[]` with reasons, `lease_expires_at`. A row sending `entities` is rejected while a brand or store on it is new to Slingso without an entry, or an ad row has no `ad_url`: add them and resend that row |
 | `run_server_checks` | with Autopilot on (the tool's name says server checks): an extra check now, charged per check. `scenario_ids?` (only these tracked queries; omit for every active query) | `status` (`started`, or `running` when a server run is already going and nothing new started), `planned`, `assistants`, `scenario_ids`, `cost_usd`, `started_at`. Refused when server checks are off, the balance doesn't cover it, or a query isn't tracked |
 | `get_run_progress` | the latest server run (scheduled or run now), about every 20 seconds: `since?` (the `cursor` the last read returned) | `status` (`none`, `queued`, `running`, `completed`, `failed`), `run_id`, `source` (`schedule`, `run_now`), `planned`, `recorded`, `answers` (read since `since`, the same shape as `setup_progress`'s), `tally`, `cursor` |
 | `complete_run` | `{ lease_token }`, after the last batch | the run (with `coverage`: `planned`, `recorded`, `partial`, `missing[]` when it closed short of the plan), observation count |
@@ -98,7 +98,7 @@ Opportunity statuses: `open`, `done` (with `published_url` when it went live), `
 
 | Resource | Tool form, if the client has no resource support |
 |---|---|
-| `extraction_schema` (fields, glossary, stage vocabulary, rules) | `get_extraction_schema` |
+| `extraction_schema` (fields, list entries, glossary, stage vocabulary, rules) | `get_extraction_schema` |
 | `expertise` (the pin, the versions served, the contract versions) | `get_expertise` |
 
 The analysis contract comes with `get_analysis_window` (page 1, `contract`). The playbooks for meeting them are in this skill: [extract.md](extract.md) and [opportunities.md](opportunities.md).
