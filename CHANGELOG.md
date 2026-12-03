@@ -3,6 +3,12 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.4 (2026-12-03)
+
+- Personas: any plan can add them and attach them to questions, but a question is asked as its persona only on Growth with Autopilot on. The assistant says so when a persona is added or attached anywhere else (the server's messages and tool descriptions carry the rule).
+- Autopilot cost estimates no longer multiply by personas: a question has one persona at most.
+- Mocks: the server's new `personas_*`, `scenarios_create` and `members_invite` descriptions (Free is one person).
+
 ## 0.6.3 (2026-12-03)
 
 - A product card whose link is only inside the panel it opens (Google's and ChatGPT's product cards) is opened, its first seller's link read as the product's `url`, and closed. Never a card inside an ad, and no seller link is followed.

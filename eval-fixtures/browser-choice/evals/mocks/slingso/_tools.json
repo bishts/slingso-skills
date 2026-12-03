@@ -598,7 +598,7 @@
     {
       "name": "personas_list",
       "title": "List personas",
-      "description": "The shopper personas: context for analysis on every plan; on Growth Slingso asks the queries as them.",
+      "description": "The shopper personas, on every plan. Questions are asked as a persona only on Growth with Autopilot on; elsewhere they're asked as written and the persona is context for the opportunities.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -659,7 +659,7 @@
     {
       "name": "personas_create",
       "title": "Create personas",
-      "description": "Add shopper personas: who the shopper is and how they decide. On Growth, Autopilot asks the questions as them (from the balance); on other plans they're context for the opportunities.",
+      "description": "Add shopper personas (any plan): who the shopper is and how they decide. Questions are asked as a persona only on Growth with Autopilot on; elsewhere they're asked as written and the persona is context for the opportunities. Tell the user this when they add one.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -903,7 +903,7 @@
     {
       "name": "scenarios_create",
       "title": "Add queries",
-      "description": "Add shopper queries to monitor, each with its stage and at most one persona (none: an anonymous shopper). A query never changes once added: to ask it as another persona, pause it and add it again.",
+      "description": "Add shopper queries to monitor, each with its stage and at most one persona (none: an anonymous shopper). A persona changes how the query is asked only on Growth with Autopilot on. A query never changes once added: to ask it as another persona, pause it and add it again.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1237,7 +1237,7 @@
     {
       "name": "members_invite",
       "title": "Invite member",
-      "description": "Invite someone by email. Owners only; they get an accept link.",
+      "description": "Invite someone by email. Owners only, on Starter and up (Free is one person); they get an accept link.",
       "inputSchema": {
         "type": "object",
         "properties": {

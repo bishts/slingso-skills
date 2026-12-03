@@ -13,7 +13,7 @@
 
 `get_monitor_plan`. If `runs_on` is `server`, Autopilot is on: Slingso checks for the user, in the workspace's market. Do not open a browser.
 
-1. One line from `get_briefing`'s `monitor`: when Slingso last checked and when it checks next. Then offer an extra check now, with the estimate (questions × assistants × personas × $0.015; counts from `scenarios_list` and `workspace_get`): "Check all 12 questions now on Autopilot? About $0.36 from the balance." If the user already asked to check now, that is the yes: skip the question. In a scheduled task, don't run; report and stop. If the user only wanted to know where things stand, add what moved (`get_performance_summary`) and stop.
+1. One line from `get_briefing`'s `monitor`: when Slingso last checked and when it checks next. Then offer an extra check now, with the estimate (questions × assistants × $0.015, one persona per question at most; counts from `scenarios_list` and `workspace_get`): "Check all 12 questions now on Autopilot? About $0.36 from the balance." If the user already asked to check now, that is the yes: skip the question. In a scheduled task, don't run; report and stop. If the user only wanted to know where things stand, add what moved (`get_performance_summary`) and stop.
 2. On yes: `run_server_checks`, with no `scenario_ids` for every active question, or the `scenario_ids` of the tracked questions the user chose (`scenarios_list`).
    - `started`: "Started: 24 checks, $0.36 from the balance." (`planned`, `cost_usd`).
    - `running`: an Autopilot check is already going; nothing new started and nothing charged. Say so and follow that one.

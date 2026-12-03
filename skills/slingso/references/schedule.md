@@ -29,7 +29,7 @@ The one place for when Slingso checks (which AI Shopping Channels, daily or week
 The workspace's choice, on any plan (`schedule.server_checks`). Present Autopilot from `get_session.server_addon` (`includes`, `price_per_run_usd`) as written, and the table in SKILL.md's "Plans and Autopilot" when the user asks what changes.
 
 - **Off: the user's assistant checks.** The time is when a check is due and when the owner is reminded (if `remind`). The assistant checks in a browser on the user's computer, and finds opportunities when asked. Free.
-- **On: Autopilot.** Slingso checks at that time, in the workspace's market, finds the opportunities every 7 days once there are 100 new answers, and emails them. The user can also check now, on demand ([check.md](check.md)). Drafting from a brief still happens in the assistant, when asked. Never send `remind` (it's refused: there's nothing to remind). Every check is $0.015 from the prepaid balance; finding opportunities costs nothing extra. Say the estimate when turning it on, or when the cadence or assistants grow: questions × personas × assistants × times a month × $0.015. At zero balance, Autopilot pauses.
+- **On: Autopilot.** Slingso checks at that time, in the workspace's market, finds the opportunities every 7 days once there are 100 new answers, and emails them. The user can also check now, on demand ([check.md](check.md)). Drafting from a brief still happens in the assistant, when asked. Never send `remind` (it's refused: there's nothing to remind). Every check is $0.015 from the prepaid balance; finding opportunities costs nothing extra. Say the estimate when turning it on, or when the cadence or assistants grow: questions × assistants × times a month × $0.015 (a question has one persona at most, so personas add nothing). At zero balance, Autopilot pauses.
 
 Turning it on needs a balance. Without one, Slingso refuses with the fix: relay it with the billing page link (https://www.slingso.com/workspace/<code>/billing).
 
@@ -51,7 +51,7 @@ Autopilot runs from a prepaid balance in dollars: $0.015 a check, on any plan. T
 
 1. `get_balance`.
 2. `prepaid` false: relay its `message` in one line.
-3. Otherwise say: balance in dollars, price per check, and roughly how long it lasts at the current schedule (questions × personas × assistants × times a month × price per check; get counts from `scenarios_list`, `personas_list` and `workspace_get`). Say it is an estimate. With Autopilot off (`schedule.server_checks` false), say the balance is only spent once it's on.
+3. Otherwise say: balance in dollars, price per check, and roughly how long it lasts at the current schedule (questions × assistants × times a month × price per check; get counts from `scenarios_list` and `workspace_get`). Say it is an estimate. With Autopilot off (`schedule.server_checks` false), say the balance is only spent once it's on.
 4. Top-ups: any whole-dollar amount from `topup_min_cents` to `topup_max_cents` (say them in dollars), with `topup_suggestions_cents` as quick picks. Top-ups are manual, on the dashboard's billing page: https://www.slingso.com/workspace/<code>/billing. Never collect card details in chat.
 
 When the balance runs out, Autopilot pauses and an email goes out. Nothing else changes: data and schedule stay as they are.
