@@ -35,8 +35,13 @@ Never promise or describe numbers, scores or Narrative Accuracy for competitors 
 ### Calls, in order
 
 1. `competitors_list` (what's pinned) and `observations_list` (recent, `limit` 50): the brands the AI Shopping Channel puts forward that aren't pinned, most frequent first. Only brands the recorded answers name: never add one from your own knowledge.
-2. Name up to five, each with how often it showed up, and ask one question, default yes: "Pin Brooks and Hoka?" Nothing recorded yet: say so and offer to check now.
-3. On yes: pin them (below). To leave them for the team to decide on the dashboard instead, `competitors_suggest` with their names (and a `url` when you have one); a person pins or dismisses each.
+2. Name up to five, each with how often it showed up and the link the answers gave for it (the brand's site, or the product's page), so the user can see it is the right one. Ask one question, default yes: "Pin Brooks (brooksrunning.com) and Hoka (hoka.com)?" Nothing recorded yet: say so and offer to check now.
+3. Act on each answer:
+   - Yes: pin it with that link (below).
+   - "That's not their page" or another link given: pin it with the user's link instead.
+   - "Not a competitor": `competitors_dismiss` with its `name` (and `url`; `product_id` for a product). Slingso stops offering it. Only on the user's word.
+   - No answer for one: leave it; it stays in the suggestions.
+4. To leave them for the team to decide on the dashboard instead, `competitors_suggest` with their names (and a `url` when you have one); a person pins or dismisses each.
 
 ## Sellers to confirm
 
@@ -72,7 +77,7 @@ A note from Slingso says seller pages wait to be confirmed, the user asks "where
 
 1. Brand or product? A brand pin compares brands across the workspace. A product pin compares against one of your products. If unclear, ask once: "Pin Hoka as a brand?"
 2. For a product pin, find the product: `products_list`. With one product, use it.
-3. Get the link. A pin is identified by its URL: the brand's website for a brand pin, the product's page on any store (the brand's own site, Amazon, Target …) for a product pin. Use the link the user gave, or the website Slingso gave (onboarding's proposal). Otherwise ask once: "What's the link to Hoka's site, or the product page?" Never supply a website from memory.
+3. Get the link, and say which link you are pinning so the user can stop you if it is the wrong page. A pin is identified by its URL: the brand's website for a brand pin, the product's page on any store (the brand's own site, Amazon, Target …) for a product pin. Use the link the user gave, or the website Slingso gave (onboarding's proposal). Otherwise ask once: "What's the link to Hoka's site, or the product page?" Never supply a website from memory.
 4. `competitors_pin` with `url` (and `name` if you have it; `product_id` for a product pin; `brand` for a product pin's brand). Several at once: one call with every item.
 5. Relay the result in one line. A pin returns at once: pinned, or say only "Slingso is reading their site." For a product pin, Slingso then looks for where it is sold: offer "Sellers to confirm" (above) a minute later, or when a note says pages wait. A pin that's refused after the read shows its reason on the competitors list; relay it the next time the list comes up.
 

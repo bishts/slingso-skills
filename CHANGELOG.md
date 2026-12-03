@@ -3,6 +3,14 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.6 (2026-12-03)
+
+Needs the Slingso server with `competitors_dismiss` (deployed with this tag).
+
+- Pinning shows the page: a suggested competitor is named with the link the answers gave for it, so the user can see it is the right one before it is pinned. They can answer with another link, which is pinned instead.
+- Not a competitor: when the user says a suggested brand or product is not one, the assistant sets it aside (`competitors_dismiss`) and Slingso stops offering it, on the dashboard too.
+- Mocks: the server's new tool (64 in all).
+
 ## 0.6.5 (2026-12-03)
 
 Needs the Slingso server with `sellers_to_confirm`, `confirm_sellers` and `card_url` (deployed with this tag). An older server has neither tool and ignores `card_url`.

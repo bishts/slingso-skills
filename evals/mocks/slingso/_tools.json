@@ -1208,6 +1208,52 @@
       }
     },
     {
+      "name": "competitors_dismiss",
+      "title": "Not a competitor",
+      "description": "Set aside a brand, or (with product_id) a product, that the answers name but the user says is not a competitor. Slingso stops offering it on the Brand and product pages and in suggestions. Only when the user says so; one already pinned is left as it is (use competitors_unpin).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workspace": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9]{6}$",
+            "description": "The workspace's 6-character code (from get_session)."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "The brand's or product's name, as the answers give it."
+          },
+          "url": {
+            "description": "Its link, when the answers gave one.",
+            "type": "string",
+            "maxLength": 2000
+          },
+          "product_id": {
+            "description": "For a competing product: the id of the user's product it was named beside.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "workspace",
+          "name"
+        ]
+      },
+      "annotations": {
+        "title": "Not a competitor",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
       "name": "sellers_to_confirm",
       "title": "List sellers to confirm",
       "description": "The seller pages Slingso found for the workspace's own products and its pinned competitor products that wait for the user's word. For each product: each page with its seller, its link, what the page shows and its price, and sure (true when Slingso is confident it sells that exact product). Show the user each product's list and ask which are right; confirmed sellers give the right price, promotions and stock for their own products and sharper intelligence on competitors. still_reading counts pages not read yet: ask again in a minute.",
