@@ -3,6 +3,10 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.3 (2026-12-03)
+
+- A product card whose link is only inside the panel it opens (Google's and ChatGPT's product cards) is opened, its first seller's link read as the product's `url`, and closed. Never a card inside an ad, and no seller link is followed.
+
 ## 0.6.2 (2026-12-03)
 
 Needs the Slingso server whose extraction contract takes `ads_shown` (deployed with this tag). An older server ignores it.

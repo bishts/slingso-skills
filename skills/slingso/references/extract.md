@@ -21,7 +21,7 @@ A row is a product someone can buy by its maker's name. Not rows: stores and mar
 - `ours`: the row is the workspace's brand. `target`: it is the scenario's product (the plan item's `product_id`).
 - `dismissed`: the answer advises against it.
 - `price`, `offer`, `buy_path`: as the answer states them, word for word. Nothing stated, null.
-- `url`: the product's own page, at its maker or a seller. Take the link on the product itself; when that only opens the assistant's own product panel, take the link of the seller chip or source shown beside that product, if it opens this product's page. Never the assistant's panel or search page, never a brand's home page. No such link, null.
+- `url`: the product's own page, at its maker or a seller. In order: the link on the product itself; the link of the seller chip or source shown beside that product, when it opens this product's page; and when the product is a card that opens the assistant's own panel, open the card and take the first seller's link listed there (its maker's own store when it is listed), then close the panel. Never the panel's or a search page's address, never a brand's home page. No seller link anywhere, null. An ad's card is never opened.
 - `claims`: each thing the answer says about that product, one short fact per claim, on that product's row. A claim about the brand in general sits on the brand's first row.
 
 ## Ads shown with the answer
