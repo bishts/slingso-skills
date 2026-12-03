@@ -3,6 +3,17 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.2 (2026-12-03)
+
+Needs the Slingso server whose extraction contract takes `ads_shown` (deployed with this tag). An older server ignores it.
+
+- Ads are read, not missed. They load last, below the answer: a check waits for the whole page, goes to its end, and says on every row whether the page showed ads (`ads_shown`). A row without it comes back to be completed.
+- A source's link is the address behind its chip, with its path. A chip's name or domain is never written as its link; a source whose address can't be read is left out.
+- Shop buttons ("Shop at …", "Find … on Amazon", "Explore …") are places the answer sends the shopper (`destination_urls`), not cited sources.
+- A product's `url` is its own page at its maker or a seller: the seller chip beside the product counts; the assistant's own product panel and a brand's home page don't.
+- `purchase_channels` holds only places to buy the workspace's own brand or product. A store named for another brand's product, or inside an ad, stays on that product's row.
+- A brand that sells only through its parent's or group's store has that store's site as its own.
+
 ## 0.6.1 (2026-12-03)
 
 Needs the Slingso server whose extraction contract takes `entities` and `ad_url` (deployed with this tag). An older server ignores them.

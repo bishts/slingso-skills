@@ -21,13 +21,15 @@ A row is a product someone can buy by its maker's name. Not rows: stores and mar
 - `ours`: the row is the workspace's brand. `target`: it is the scenario's product (the plan item's `product_id`).
 - `dismissed`: the answer advises against it.
 - `price`, `offer`, `buy_path`: as the answer states them, word for word. Nothing stated, null.
-- `url`: the product's own page, as the answer or the ad links it. No link, null.
+- `url`: the product's own page, at its maker or a seller. Take the link on the product itself; when that only opens the assistant's own product panel, take the link of the seller chip or source shown beside that product, if it opens this product's page. Never the assistant's panel or search page, never a brand's home page. No such link, null.
 - `claims`: each thing the answer says about that product, one short fact per claim, on that product's row. A claim about the brand in general sits on the brand's first row.
 
 ## Ads shown with the answer
 
 Some answers end with a paid placement, labelled "Sponsored" or "Ad". The shopper sees it, so it is on the shelf, and Slingso needs to know it was paid for.
 
+- Ads load last, below the answer: read the page only after it has stopped loading and you have gone to its end ([browser.md](browser.md)).
+- `ads_shown` on every row: `true` when the page showed an ad block, `false` when you read to the end and there was none. Never leave it out, never guess it.
 - Keep the ad in `answer`: record the whole page text, the ad included.
 - What the ad shows is a row after the answer's own rows, with `source: "ad"`. Never `top_pick`; `sentiment` neutral; `price` and `offer` as the ad states them.
 - A product the answer recommends and the ad also shows stays one row, at its place in the answer, with `source: "both"`.
@@ -43,14 +45,16 @@ An ad never makes the brand recommended: `brand_recommended` and `stage_bucket` 
 
 Read every link from the page itself: the target behind each product, ad and cited source, in full, not the text shown for it. Never guess or rebuild one. A source shown as a name or a chip still has a link behind it.
 
-Every cited source goes in the row's `citations` with its title and full link.
+Every cited source goes in the row's `citations` with its title and full link. A source is what the answer cites for what it says: an article, a review, a thread, a video. A source whose address you could not read is left out, never written as its site's home page.
+
+A button or link that sends the shopper to shop ("Shop at …", "Find … on Amazon", "Explore …") is not a source. It goes in `destination_urls`, and its store in `retailers`.
 
 ## Brands and stores: `entities`
 
 One entry per brand on a product row and per store named, once each: `{ name, kind, url, found }`.
 
 - `kind`: `brand` or `store`.
-- `url`: its own site (the brand's site, the store's site). Never a reseller's or a marketplace's page for it.
+- `url`: its own site (the brand's site, the store's site). Never a reseller's or a marketplace's page for it. A brand that sells only through its parent's or group's own store: that store's site.
 - `found`: `answer` when the answer links it, `search` when you looked it up, `none` (with `url: null`) when there is no clean site.
 
 Slingso already knows most names, so don't look everything up first:
@@ -60,6 +64,10 @@ Slingso already knows most names, so don't look everything up first:
 3. Add their entries and send that row again, once.
 
 No web search here: send those names with `found: "none"`.
+
+## Places to buy
+
+`buy_path` on a row is where the answer says to buy that product. `purchase_channels` holds only the places it says to buy the workspace's own brand or product. A store named for another brand's product, or inside an ad, stays on that product's row.
 
 ## Verdicts, on our rows only
 

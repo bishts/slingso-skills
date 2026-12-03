@@ -42,8 +42,8 @@ Group the pairs by assistant. Each assistant gets its own fresh browser and its 
 
 1. Open a **new temporary chat** on that assistant (memory off, history off). One chat per query. Never reuse a chat: earlier turns change the answer.
 2. Paste `query` **exactly as written**. No persona, no context, no follow-up.
-3. Wait until the answer finishes, including any product cards, ads and sources.
-4. Capture the answer's text as shown, in full (never summarised or shortened), every cited source (title, full link) and the links behind the products and ads, read from the page. Never open an ad's link.
+3. Wait until the whole page finishes, including any product cards, sources and ads. Ads come last: go to the bottom of the page and wait until nothing new appears ([browser.md](browser.md)).
+4. Capture the answer's text as shown, in full (never summarised or shortened), every cited source (title, full link), the links behind the products and ads, read from the page, and whether the page showed ads. Never open an ad's link.
 5. Extract per [extract.md](extract.md): the product rows in answer order, the claims on their rows, the key attributes conveyed, the brands and stores with their sites (`entities`), and every other field the contract lists. Facts only. Never add scores: the contract refuses them and the server computes every metric.
 6. Keep only this row:
 
@@ -73,7 +73,7 @@ A run can be hundreds of answers. Never hold them all.
 `observations_create` returns `accepted` and `rejected`, each rejection with its reason.
 
 - A row that doesn't fit the schema: fix that row from the answer you still hold and resend only the rejected rows, once. If it is rejected again, note it and move on.
-- "new to Slingso: …" or "ad rows need `ad_url`": the row is sound; Slingso wants the links. Look up only the names it lists, add them to `entities` (and the `ad_url`), and resend that row once ([extract.md](extract.md), "Brands and stores").
+- "new to Slingso: …", "ad rows need `ad_url`" or "say whether the page showed ads": the row is sound; Slingso wants what it names. Look up only the names it lists, add them to `entities` (and the `ad_url`, and `ads_shown` as you saw it), and resend that row once ([extract.md](extract.md), "Brands and stores"). Not sure whether the page showed ads: open the question again and read to the end; never answer it from memory.
 - "already recorded in the run": skip it; it is stored.
 - Unknown scenario or an assistant the workspace doesn't monitor: drop the row; tell the user at the end.
 

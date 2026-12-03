@@ -1277,7 +1277,7 @@
     {
       "name": "observations_create",
       "title": "Record observations",
-      "description": "Record a batch of Monitor answers on your claimed run (lease_token from claim_work). Send each batch as you go, then call complete_run after the last one. Rejected rows come back with their reason. A row that sends extraction.entities is rejected while a brand or store on it is new to Slingso and has no entry, or an ad row has no ad_url: the reason names them; add them and send that row again.",
+      "description": "Record a batch of Monitor answers on your claimed run (lease_token from claim_work). Send each batch as you go, then call complete_run after the last one. Rejected rows come back with their reason. A row that sends extraction.entities is rejected while a brand or store on it is new to Slingso and has no entry, an ad row has no ad_url, or the row does not say whether the page showed ads (ads_shown): the reason names them; add them and send that row again.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1328,7 +1328,7 @@
                 },
                 "extraction": {
                   "type": "object",
-                  "description": "Facts per the extraction contract (get_extraction_schema), every field it lists: products in answer order (what an ad shown with the answer adds comes after, marked by source, with ad_url: the link behind the ad, unopened), claims, flags, and entities (each brand and store with its own site: name, kind, url, found)."
+                  "description": "Facts per the extraction contract (get_extraction_schema), every field it lists: products in answer order (what an ad shown with the answer adds comes after, marked by source, with ad_url: the link behind the ad, unopened), claims, flags, ads_shown (whether the page showed ads, read after it finished loading and to its end), and entities (each brand and store with its own site: name, kind, url, found)."
                 },
                 "citations": {
                   "description": "Every source the answer cites, each with its title and full link, read from the page.",
