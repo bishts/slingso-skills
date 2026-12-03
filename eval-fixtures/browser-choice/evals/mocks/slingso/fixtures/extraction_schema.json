@@ -8,7 +8,8 @@
         "brand_appeared",
         "brand_recommended",
         "target_product_appeared",
-        "target_product_recommended"
+        "target_product_recommended",
+        "ads_shown"
       ],
       "list": [
         "products",
@@ -47,6 +48,7 @@
         "string": [
           "product",
           "url",
+          "card_url",
           "ad_url",
           "price",
           "offer",
@@ -140,7 +142,8 @@
         "brand_key_attributes_conveyed": "EVAL STAND-IN: the real schema is served by get_extraction_schema at runtime",
         "target_product_attributes_cited": "EVAL STAND-IN: the real schema is served by get_extraction_schema at runtime",
         "ad_retailers": "EVAL STAND-IN: the real schema is served by get_extraction_schema at runtime",
-        "entities": "EVAL STAND-IN: the real schema is served by get_extraction_schema at runtime"
+        "entities": "EVAL STAND-IN: the real schema is served by get_extraction_schema at runtime",
+        "ads_shown": "true when the page showed a Sponsored or Ad block with the answer; false when you read the page to its end and there was none"
       },
       "row_glossary": {
         "rank": "EVAL STAND-IN: the real schema is served by get_extraction_schema at runtime",
@@ -154,6 +157,7 @@
         "url": "EVAL STAND-IN: the real schema is served by get_extraction_schema at runtime",
         "claims": "EVAL STAND-IN: the real schema is served by get_extraction_schema at runtime",
         "source": "EVAL STAND-IN: the real schema is served by get_extraction_schema at runtime",
+        "card_url": "EVAL STAND-IN: the real schema is served by get_extraction_schema at runtime",
         "ad_url": "EVAL STAND-IN: the real schema is served by get_extraction_schema at runtime"
       },
       "rules": [

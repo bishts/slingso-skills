@@ -38,6 +38,30 @@ Never promise or describe numbers, scores or Narrative Accuracy for competitors 
 2. Name up to five, each with how often it showed up, and ask one question, default yes: "Pin Brooks and Hoka?" Nothing recorded yet: say so and offer to check now.
 3. On yes: pin them (below). To leave them for the team to decide on the dashboard instead, `competitors_suggest` with their names (and a `url` when you have one); a person pins or dismisses each.
 
+## Sellers to confirm
+
+### When
+
+A note from Slingso says seller pages wait to be confirmed, the user asks "where are we sold", "which sellers do you have for X", "confirm sellers", or right after a product is pinned or added. Every plan.
+
+### Calls, in order
+
+1. `sellers_to_confirm`: for each of the workspace's own products and each pinned competitor product, the seller pages Slingso found and has not been told about.
+2. Show one product at a time as a short numbered list: the seller, what its page shows, the price, the link. Mark a row whose `sure` is false as "not sure". Then ask one question, the sure ones as the default: "Which of these sell Men's Vaayu Tights? 1 and 2 look right."
+3. `confirm_sellers` for that product: `shown` is every id you listed, `approved` the ones the user said yes to (empty when none).
+4. `still_reading` above zero: say more are being read and offer to look again in a minute.
+
+### Tell the user
+
+- Say what they get, in a line: for their own product, the right price, promotions and stock at each seller; for a competitor, sharper intelligence on it.
+- After confirming: how many were confirmed, and that Slingso reads them from now on.
+
+### Rules
+
+- Never call `confirm_sellers` before the user has seen the list and answered. Never decide for them, not even for rows marked sure.
+- Only ids from `sellers_to_confirm`. A seller the user names that isn't listed can't be added here; say so.
+- Don't describe confirming as helping Slingso or as a task Slingso needs done.
+
 ## Pin and unpin
 
 ### When
@@ -50,7 +74,7 @@ Never promise or describe numbers, scores or Narrative Accuracy for competitors 
 2. For a product pin, find the product: `products_list`. With one product, use it.
 3. Get the link. A pin is identified by its URL: the brand's website for a brand pin, the product's page on any store (the brand's own site, Amazon, Target …) for a product pin. Use the link the user gave, or the website Slingso gave (onboarding's proposal). Otherwise ask once: "What's the link to Hoka's site, or the product page?" Never supply a website from memory.
 4. `competitors_pin` with `url` (and `name` if you have it; `product_id` for a product pin; `brand` for a product pin's brand). Several at once: one call with every item.
-5. Relay the result in one line. A pin returns at once: pinned, or say only "Slingso is reading their site." A pin that's refused after the read shows its reason on the competitors list; relay it the next time the list comes up.
+5. Relay the result in one line. A pin returns at once: pinned, or say only "Slingso is reading their site." For a product pin, Slingso then looks for where it is sold: offer "Sellers to confirm" (above) a minute later, or when a note says pages wait. A pin that's refused after the read shows its reason on the competitors list; relay it the next time the list comes up.
 
 Unpin: `competitors_list`, find it, `competitors_unpin`.
 

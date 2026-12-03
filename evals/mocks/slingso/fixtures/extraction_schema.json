@@ -48,6 +48,7 @@
         "string": [
           "product",
           "url",
+          "card_url",
           "ad_url",
           "price",
           "offer",
@@ -156,6 +157,7 @@
         "url": "EVAL STAND-IN: the real schema is served by get_extraction_schema at runtime",
         "claims": "EVAL STAND-IN: the real schema is served by get_extraction_schema at runtime",
         "source": "EVAL STAND-IN: the real schema is served by get_extraction_schema at runtime",
+        "card_url": "EVAL STAND-IN: the real schema is served by get_extraction_schema at runtime",
         "ad_url": "EVAL STAND-IN: the real schema is served by get_extraction_schema at runtime"
       },
       "rules": [

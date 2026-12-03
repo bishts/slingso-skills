@@ -22,6 +22,7 @@ A row is a product someone can buy by its maker's name. Not rows: stores and mar
 - `dismissed`: the answer advises against it.
 - `price`, `offer`, `buy_path`: as the answer states them, word for word. Nothing stated, null.
 - `url`: the product's own page, at its maker or a seller. In order: the link on the product itself; the link of the seller chip or source shown beside that product, when it opens this product's page; and when the product is a card that opens the assistant's own panel, open the card and take the first seller's link listed there (its maker's own store when it is listed), then close the panel. Never the panel's or a search page's address, never a brand's home page. No seller link anywhere, null. An ad's card is never opened.
+- `card_url`: when the product is shown as a product card, the card's own link exactly as the page has it (the address the card opens), unopened and in full. `null` when it is not a card. It goes beside `url`, never in its place: copy the card's link first, then open the card for its seller link.
 - `claims`: each thing the answer says about that product, one short fact per claim, on that product's row. A claim about the brand in general sits on the brand's first row.
 
 ## Ads shown with the answer

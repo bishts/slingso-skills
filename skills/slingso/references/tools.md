@@ -37,6 +37,7 @@ Plan names: `diy_free` (Free), `diy_paid` (Starter), `diy_paid_autopilot` (Growt
 | `scenarios_list`, `scenarios_get`, `scenarios_create` (`query`, `stage`, `product_id?`, `persona_id?`), `scenarios_update` (`status`) | `stage` is one of `awareness`, `research`, `comparison`, `validation`, `purchase`. One persona per query; without one it is asked as an anonymous shopper (`persona`). Queries never change: to edit one or ask it as another persona, deactivate it and create the new one |
 | `competitors_list`, `competitors_pin` (`url`, `name?`, `product_id?`, `brand?`), `competitors_unpin` | pins, identified by `url` (the brand's site, or the product's page on any store); brand pin when `product_id` is empty (a product page then pins its brand). Each listed pin carries `intelligence` (latest snapshot or null) where the plan includes it. A pin returns at once: `pinned`, or `pending` while Slingso reads the site, then `pinned` or `refused` (with `refusal`, the reason) |
 | `competitors_suggest` (`url?` or `name`, `product_id?`, `brand?`) | proposals for a person to pin or dismiss, every plan |
+| `sellers_to_confirm`, `confirm_sellers` (`profile_id`, `shown`, `approved`) | the seller pages Slingso found for the workspace's own and pinned competitor products, and the user's word on them; never confirmed without asking the user, every plan |
 | `members_list`, `members_invite` (`email`, `role`) | invite is owner only, Starter and up |
 
 ## Check

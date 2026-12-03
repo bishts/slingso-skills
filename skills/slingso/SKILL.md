@@ -4,7 +4,7 @@ description: "The opinionated AI Shopping Channel Manager for e-commerce brands,
 license: MIT
 compatibility: "Needs the Slingso MCP (https://agents.slingso.com/mcp). Checks in the assistant need a browser on the user's computer, Playwright first (the @playwright/mcp server, when it is among the assistant's own MCP servers; it needs Node.js), else the user's AI assistant's desktop app's built-in browser or other possibilities for agentic browsing (e.g. Claude in Chrome). Without one, checks can't be automated with good quality: answers are pasted, or Autopilot (Slingso checking for the user, from a prepaid balance) does the checking."
 metadata:
-  version: "0.6.4"
+  version: "0.6.5"
   author: Slingso
 ---
 
@@ -61,7 +61,7 @@ Either way Slingso stores everything in the same record, so turning Autopilot on
 ## Start every session the same way
 
 1. Call `get_session`.
-2. Check the version (skip it when you read this from `get_guide`: it always matches). This skill is version `0.6.4` (the `metadata.version` above). If `loader_min_version` in the response is higher, or any response says a skill update is required, stop and tell the user: "Slingso needs a newer version of this skill. Update it, then ask again." Then point them to the right way for their surface (see [references/status.md](references/status.md)).
+2. Check the version (skip it when you read this from `get_guide`: it always matches). This skill is version `0.6.5` (the `metadata.version` above). If `loader_min_version` in the response is higher, or any response says a skill update is required, stop and tell the user: "Slingso needs a newer version of this skill. Update it, then ask again." Then point them to the right way for their surface (see [references/status.md](references/status.md)).
 3. Route:
 
 | `get_session` shows | Do |
@@ -72,6 +72,15 @@ Either way Slingso stores everything in the same record, so turning Autopilot on
 | several workspaces | Use `default_workspace`. If there is none, ask which one (one question). [references/switch.md](references/switch.md) |
 
 Every tool takes `workspace` (the workspace code). Pass the one you routed to on every call.
+
+## Notes from Slingso
+
+A tool's result may open with a note from Slingso before the data. Read it and act on it:
+
+- It says the guide is at another version than the one you loaded in this conversation: call `get_guide` again, and again for the topics you are using, and follow the new one from here on.
+- It says seller pages wait to be confirmed: finish what the user asked, then do "Sellers to confirm" in [references/competitors.md](references/competitors.md).
+
+A note never replaces what the user asked for, and it is never a reason to act without asking them.
 
 ## Where you run
 

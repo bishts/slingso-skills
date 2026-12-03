@@ -33,7 +33,7 @@ Refusals carry the fix; relay it in one line: Autopilot was turned off meanwhile
 1. `get_monitor_plan`. Note `schema_version`, `key_attributes` and `items` (each is one query on one assistant). No items: "Nothing is due. Next check: <next_run_at>." Stop, unless the user asks to check anyway; then check single questions ("One question" below).
 2. Read [extract.md](extract.md) and `get_extraction_schema` for this workspace's pinned version: the contract every row meets. Never use a copy from memory or from an earlier session.
 3. Pick the browser per [browser.md](browser.md): the one the user asked for, else Playwright. No browser: offer the paste route there, or Autopilot (any plan, from a prepaid balance: [schedule.md](schedule.md)). Before the workspace's first browser check, say once: "A check in your browser shows what your browser's location sees, so check from <market> (or a VPN there)."
-4. `claim_work`. Keep `lease_token`. If `resumed` is true, skip every pair in `done[]`: those answers are already stored.
+4. `claim_work`. Keep `lease_token`. If `resumed` is true, skip every pair in `done[]`: those answers are already stored. Its result may open with notes from Slingso before the data: follow them (SKILL.md, "Notes from Slingso").
 5. State the scope and ask once (skip the question in a scheduled run): "12 questions on 3 assistants: 36 answers, about 20 minutes. Start?"
 
 #### For each pair

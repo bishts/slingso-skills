@@ -3,6 +3,15 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.5 (2026-12-03)
+
+Needs the Slingso server with `sellers_to_confirm`, `confirm_sellers` and `card_url` (deployed with this tag). An older server has neither tool and ignores `card_url`.
+
+- Sellers to confirm: Slingso finds where the workspace's own products and its pinned competitor products are sold and asks the user which pages are right. The assistant lists them (`sellers_to_confirm`), asks, and records the answer (`confirm_sellers`); it never confirms on its own. Confirmed sellers give the right price, promotions and stock for the user's products and sharper intelligence on competitors.
+- Notes from Slingso: a tool's result may open with a note before the data. Two today: the guide moved to a newer version (read it again and follow the new one), and seller pages wait to be confirmed.
+- A product card's own link is recorded in `card_url`, copied before the card is opened, beside the seller link in `url`.
+- Mocks: the server's two new tools (63 in all).
+
 ## 0.6.4 (2026-12-03)
 
 - Personas: any plan can add them and attach them to questions, but a question is asked as its persona only on Growth with Autopilot on. The assistant says so when a persona is added or attached anywhere else (the server's messages and tool descriptions carry the rule).

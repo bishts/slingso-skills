@@ -1055,7 +1055,7 @@
     {
       "name": "competitors_pin",
       "title": "Pin competitors",
-      "description": "Pin competitor brands, or competitor products for one of your products (product_id). Each item is identified by its url: the brand's website, or the product's page on any store (the brand's own site, Amazon, Target …). A product's page on a brand pin pins its brand. Returns at once: a competitor Slingso already knows is pinned; any other is pending while Slingso reads its site, then pinned or refused (competitors_list shows which, with the reason).",
+      "description": "Pin competitor brands, or competitor products for one of your products (product_id). Each item is identified by its url: the brand's website, or the product's page on any store (the brand's own site, Amazon, Target \u2026). A product's page on a brand pin pins its brand. Returns at once: a competitor Slingso already knows is pinned; any other is pending while Slingso reads its site, then pinned or refused (competitors_list shows which, with the reason).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1208,6 +1208,91 @@
       }
     },
     {
+      "name": "sellers_to_confirm",
+      "title": "List sellers to confirm",
+      "description": "The seller pages Slingso found for the workspace's own products and its pinned competitor products that wait for the user's word. For each product: each page with its seller, its link, what the page shows and its price, and sure (true when Slingso is confident it sells that exact product). Show the user each product's list and ask which are right; confirmed sellers give the right price, promotions and stock for their own products and sharper intelligence on competitors. still_reading counts pages not read yet: ask again in a minute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workspace": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9]{6}$",
+            "description": "The workspace's 6-character code (from get_session)."
+          }
+        },
+        "required": [
+          "workspace"
+        ]
+      },
+      "annotations": {
+        "title": "List sellers to confirm",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "confirm_sellers",
+      "title": "Confirm sellers",
+      "description": "Record the user's choices for one product from sellers_to_confirm: shown is every seller id you showed them, approved the ones they said sell that product. Approved pages are read at once and tracked from then on; the others shown are set aside and not offered for that product again. Only after the user has seen the list and answered: never confirm on your own.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workspace": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9]{6}$",
+            "description": "The workspace's 6-character code (from get_session)."
+          },
+          "profile_id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "The product's profile_id from sellers_to_confirm."
+          },
+          "shown": {
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "description": "Every seller id you showed the user for this product."
+          },
+          "approved": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "description": "The ids the user said sell this product; empty when none do."
+          }
+        },
+        "required": [
+          "workspace",
+          "profile_id",
+          "shown",
+          "approved"
+        ]
+      },
+      "annotations": {
+        "title": "Confirm sellers",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
       "name": "members_list",
       "title": "List members",
       "description": "Who is in the workspace, with their role.",
@@ -1277,7 +1362,7 @@
     {
       "name": "observations_create",
       "title": "Record observations",
-      "description": "Record a batch of Monitor answers on your claimed run (lease_token from claim_work). Send each batch as you go, then call complete_run after the last one. Rejected rows come back with their reason. A row that sends extraction.entities is rejected while a brand or store on it is new to Slingso and has no entry, or an ad row has no ad_url: the reason names them; add them and send that row again.",
+      "description": "Record a batch of Monitor answers on your claimed run (lease_token from claim_work). Send each batch as you go, then call complete_run after the last one. Rejected rows come back with their reason. A row that sends extraction.entities is rejected while a brand or store on it is new to Slingso and has no entry, an ad row has no ad_url, or the row does not say whether the page showed ads (ads_shown): the reason names them; add them and send that row again.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1328,7 +1413,7 @@
                 },
                 "extraction": {
                   "type": "object",
-                  "description": "Facts per the extraction contract (get_extraction_schema), every field it lists: products in answer order (what an ad shown with the answer adds comes after, marked by source, with ad_url: the link behind the ad, unopened), claims, flags, and entities (each brand and store with its own site: name, kind, url, found)."
+                  "description": "Facts per the extraction contract (get_extraction_schema), every field it lists: products in answer order (what an ad shown with the answer adds comes after, marked by source, with ad_url: the link behind the ad, unopened), claims, flags, ads_shown (whether the page showed ads, read after it finished loading and to its end), and entities (each brand and store with its own site: name, kind, url, found)."
                 },
                 "citations": {
                   "description": "Every source the answer cites, each with its title and full link, read from the page.",
@@ -2285,7 +2370,7 @@
     {
       "name": "get_monitor_plan",
       "title": "Get check plan",
-      "description": "The query × assistant pairs due now, as bare queries; where Monitor runs (your assistant or the server); and key_attributes: the brand's and each product's key attributes. An extraction marks which of those an answer conveyed, and every observation echoes key_attributes.version.",
+      "description": "The query \u00d7 assistant pairs due now, as bare queries; where Monitor runs (your assistant or the server); and key_attributes: the brand's and each product's key attributes. An extraction marks which of those an answer conveyed, and every observation echoes key_attributes.version.",
       "inputSchema": {
         "type": "object",
         "properties": {
