@@ -45,9 +45,11 @@ never leaves Slingso and never comes here.
    a command skill whose name isn't its folder, and broken links in the core skill).
 3. Run the evals: `claude plugin eval . --runs 1 --ablation none --no-publish`.
 4. Update `CHANGELOG.md`, tag `vX.Y.Z`, attach the zip to the GitHub release.
+5. Write the tag into `../slingso-mcp/deploy/skills_version` and push it with the
+   matching MCP change.
 
-The Slingso server serves one tagged release, so a tag reaches users when Slingso
-deploys it.
+The Slingso server serves the tag in that file, so a tag reaches users when the MCP
+server is next deployed.
 
 ## Keep in sync with Slingso and the MCP server
 
@@ -58,9 +60,9 @@ This repo, the Slingso app (Rails, the `/internal/mcp` API) and the MCP server
   of work: Rails, the MCP server's tool schema and description, and every reference
   here that uses it (plus `evals/mocks/slingso/_tools.json`).
 - When the skill changes, cut a release tag. The MCP server serves the skill from the
-  tag named in its `config/skills_dir`, so a change reaches no one until the server
-  points at the new tag.
-- Deploy order: Rails, then the MCP server with its `skills_dir` moved to the new tag.
+  tag named in its `deploy/skills_version`, so a change reaches no one until that file
+  names the new tag and the server is deployed.
+- Deploy order: Rails, then the MCP server (its deploy installs the pinned tag).
 - A release that needs a newer server says so at the top of its changelog entry.
 
 ## Tests
