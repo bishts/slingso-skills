@@ -48,7 +48,7 @@ An ad never makes the brand recommended: `brand_recommended` and `stage_bucket` 
 
 Read every link from the page itself: the target behind each product, ad and cited source, in full, not the text shown for it. Never guess or rebuild one. A source shown as a name or a chip still has a link behind it.
 
-Every cited source goes in the row's `citations` with its title and full link. A source is what the answer cites for what it says: an article, a review, a thread, a video. A source whose address you could not read is left out, never written as its site's home page.
+Every cited source goes in the row's `citations` with its title and full link. A source is what the answer cites for what it says: an article, a review, a thread, a video. A source whose address you could not read is left out, never written as its site's home page. A row with no source at all says why in `sources_read`: `none` when you read the page to its end and it showed no sources; `unread` when it showed them, you opened each chip or the sources panel, and no tool would give their addresses (say what stopped you in `notes`). A chip you never opened is neither: open it. Slingso sends back a row that has no sources and does not say which.
 
 A button or link that sends the shopper to shop ("Shop at …", "Find … on Amazon", "Explore …") is not a source. It goes in `destination_urls`, and its store in `retailers`.
 

@@ -3,6 +3,13 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.14 (2026-12-05)
+
+Needs the Slingso server that takes `sources_read` (deployed with this tag). That server sends back a row with no cited source that does not say why.
+
+- A row with no sources says why: `sources_read` is `none` when the page showed none, `unread` when it showed them and their addresses could not be read after opening them. ChatGPT's source chips were being left unopened and the row recorded as having no sources.
+- Mocks: the new wording of `observations_create`.
+
 ## 0.6.13 (2026-12-05)
 
 Needs the Slingso server that takes `url_found` on a product row (deployed with this tag). That server sends back another brand's product that has no `url` and does not say why.
