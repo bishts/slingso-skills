@@ -3,6 +3,14 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.7 (2026-12-05)
+
+Needs the Slingso server whose `claim_work` takes `skill_version` and `skill_source` (deployed with this tag). An older server refuses the two inputs.
+
+- Every check says which skill it runs on: `claim_work` is given the version of the skill or guide the assistant is following and where it read it (an installed skill, or `get_guide`). Slingso keeps both on the check.
+- A conversation on an older version catches up without a new chat: the note that opens `claim_work`'s result says so, and the assistant reads `get_guide` and its check topics again and follows them from there, an installed skill included.
+- Mocks: `claim_work`'s two new inputs.
+
 ## 0.6.6 (2026-12-03)
 
 Needs the Slingso server with `competitors_dismiss` (deployed with this tag).

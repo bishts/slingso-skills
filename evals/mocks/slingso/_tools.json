@@ -1055,7 +1055,7 @@
     {
       "name": "competitors_pin",
       "title": "Pin competitors",
-      "description": "Pin competitor brands, or competitor products for one of your products (product_id). Each item is identified by its url: the brand's website, or the product's page on any store (the brand's own site, Amazon, Target \u2026). A product's page on a brand pin pins its brand. Returns at once: a competitor Slingso already knows is pinned; any other is pending while Slingso reads its site, then pinned or refused (competitors_list shows which, with the reason).",
+      "description": "Pin competitor brands, or competitor products for one of your products (product_id). Each item is identified by its url: the brand's website, or the product's page on any store (the brand's own site, Amazon, Target …). A product's page on a brand pin pins its brand. Returns at once: a competitor Slingso already knows is pinned; any other is pending while Slingso reads its site, then pinned or refused (competitors_list shows which, with the reason).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2416,7 +2416,7 @@
     {
       "name": "get_monitor_plan",
       "title": "Get check plan",
-      "description": "The query \u00d7 assistant pairs due now, as bare queries; where Monitor runs (your assistant or the server); and key_attributes: the brand's and each product's key attributes. An extraction marks which of those an answer conveyed, and every observation echoes key_attributes.version.",
+      "description": "The query × assistant pairs due now, as bare queries; where Monitor runs (your assistant or the server); and key_attributes: the brand's and each product's key attributes. An extraction marks which of those an answer conveyed, and every observation echoes key_attributes.version.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2443,7 +2443,7 @@
     {
       "name": "claim_work",
       "title": "Start a check",
-      "description": "Open (or resume) this workspace's Monitor run. Returns the lease_token and the pairs already done.",
+      "description": "Open (or resume) this workspace's Monitor run. Returns the lease_token and the pairs already done. Always pass skill_version and skill_source: the Slingso skill or guide you are following in this conversation. Its result opens with a note that says whether that version is current; when it is not, do what the note says before asking any question.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2451,6 +2451,19 @@
             "type": "string",
             "pattern": "^[a-zA-Z0-9]{6}$",
             "description": "The workspace's 6-character code (from get_session)."
+          },
+          "skill_version": {
+            "type": "string",
+            "pattern": "^\\d{1,4}\\.\\d{1,4}\\.\\d{1,6}$",
+            "description": "The version of the Slingso skill or guide you are following in this conversation, e.g. \"0.6.7\": metadata.version of the installed skill, or the version get_guide stated when you last read it."
+          },
+          "skill_source": {
+            "type": "string",
+            "enum": [
+              "installed_skill",
+              "get_guide"
+            ],
+            "description": "Where you read it: installed_skill (a skill or plugin installed in this assistant) or get_guide (this server's get_guide tool)."
           }
         },
         "required": [
