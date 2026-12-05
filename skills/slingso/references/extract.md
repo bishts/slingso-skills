@@ -23,6 +23,7 @@ A row is a product someone can buy by its maker's name. Not rows: stores and mar
 - `price`, `offer`, `buy_path`: as the answer states them, word for word. Nothing stated, null.
 - `url`: the product's own page, at its maker or a seller. In order: the link on the product itself; the link of the seller chip or source shown beside that product, when it opens this product's page; and when the product is a card that opens the assistant's own panel, open the card and take the first seller's link listed there (its maker's own store when it is listed), then close the panel. Never the panel's or a search page's address, never a brand's home page. No seller link anywhere, null. An ad's card is never opened.
 - `card_url`: when the product is shown as a product card, the card's own link exactly as the page has it (the address the card opens), unopened and in full. `null` when it is not a card. It goes beside `url`, never in its place: copy the card's link first, then open the card for its seller link.
+- `links_unread`: only when the page has a link for this row and your browser would not give you its address, after you read the page's accessibility tree as well ([browser.md](browser.md)): the fields it should have filled, from `url`, `card_url`, `ad_url`. Say what stopped you in `notes`. Leave it out when you read every link. `null` on a link field always means the page has no such link, never "I couldn't read it".
 - `claims`: each thing the answer says about that product, one short fact per claim, on that product's row. A claim about the brand in general sits on the brand's first row.
 
 ## Ads shown with the answer
@@ -35,7 +36,7 @@ Some answers end with a paid placement, labelled "Sponsored" or "Ad". The shoppe
 - What the ad shows is a row after the answer's own rows, with `source: "ad"`. Never `top_pick`; `sentiment` neutral; `price` and `offer` as the ad states them.
 - A product the answer recommends and the ad also shows stays one row, at its place in the answer, with `source: "both"`.
 - Every other row is `source: "answer"`.
-- `ad_url` on every `ad` and `both` row: the link behind the ad, copied exactly as the page has it. `null` when the ad has no link.
+- `ad_url` on every `ad` and `both` row: the link behind the ad, copied whole, exactly as the page has it. Every sponsored tile is a link, so Slingso sends back an ad row without one. The one exception: your browser will not give the address, and the row says so (`links_unread` with `ad_url`).
 - **Never click or open an ad's link.** Slingso follows it on its own servers.
 - A store named only inside the ad also goes in `ad_retailers`.
 - The ad's small print ("About this ad", "Sponsored by") names nobody new.

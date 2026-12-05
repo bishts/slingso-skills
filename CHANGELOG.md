@@ -3,6 +3,16 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.8 (2026-12-05)
+
+Needs the Slingso server that takes `browser` on `claim_work` and `links_unread` on a product row (deployed with this tag). That server sends back an ad row with no `ad_url`, null included.
+
+- Links are read from the page's accessibility tree, whole: a script run in the page can have its output cut or its addresses withheld, which left product cards and ads without their links. An address is never cut at `?` or `#`, and one written without its site gets the page's site.
+- Every card and every sponsored tile is read, on every page. ChatGPT's product cards are opened for their sellers' links.
+- A link the page has but the browser would not give is named in the row's `links_unread` (`url`, `card_url`, `ad_url`). Null alone means the page has no such link.
+- `claim_work` is also given the browser the check runs in.
+- Mocks: `claim_work`'s `browser` input and the new wording of `observations_create`.
+
 ## 0.6.7 (2026-12-05)
 
 Needs the Slingso server whose `claim_work` takes `skill_version` and `skill_source` (deployed with this tag). An older server refuses the two inputs.
