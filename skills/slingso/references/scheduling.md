@@ -17,7 +17,7 @@ A scheduled run never asks the user anything. Every question's default is taken.
 | Surface | How | Notes |
 |---|---|---|
 | Claude desktop app (Cowork) | a scheduled task, at the schedule's day and time (`schedule.next_run_at_local`) | the desktop must be on and online for the browser. If the surface lets you create the task, create it and show its name; if not, tell the user the three fields to fill: name "Slingso check", schedule, the prompt above |
-| Claude Code | a scheduled agent (routine) or the user's own cron calling `claude -p "<the prompt>"` | a check needs a browser tool (Playwright first, else Claude in Chrome); without one the run can only find opportunities |
+| Claude Code | a scheduled agent (routine) or the user's own cron calling `claude -p "<the prompt>"` | a check needs a browser tool (Claude in Chrome, else Playwright); without one the run can only find opportunities |
 | claude.ai web, mobile | no recurring browser run | the "Remind me" email covers it; the user says `slingso check` from a desktop when reminded |
 | Other CLI harnesses | the harness's own scheduler, if any | same prompt; same browser requirement |
 

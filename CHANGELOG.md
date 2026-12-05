@@ -3,6 +3,10 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.10 (2026-12-05)
+
+- Which browser a check uses, when the user names none: the assistant's built-in browser first, then its browser extension (Claude in Chrome), then Playwright, then a browser in the cloud. Playwright was first before.
+
 ## 0.6.9 (2026-12-05)
 
 - A product card the page's tree shows without an address (Playwright shows Google's cards as buttons) has its link read from that element's `href`, so card links are kept in Playwright as well as in Claude in Chrome.

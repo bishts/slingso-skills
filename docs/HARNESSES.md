@@ -11,8 +11,8 @@ skill tells the user an untested assistant's data may have gaps.
 
 | Assistant | MCP | Skill | Browser for `monitor` | Status | Last verified |
 |---|---|---|---|---|---|
-| Claude Code | bundled in the plugin (`.mcp.json`); `/mcp` to sign in | the plugin (`.claude-plugin/`) | Playwright when the user has added it, else Claude in Chrome | at launch, tested | 2026-10-15 |
-| Claude desktop (Cowork and chat) | bundled in the plugin | the plugin | the built-in browser, or Playwright when the user has added it | tested | 2026-10-19 |
+| Claude Code | bundled in the plugin (`.mcp.json`); `/mcp` to sign in | the plugin (`.claude-plugin/`) | Claude in Chrome, else Playwright when the user has added it | at launch, tested | 2026-10-15 |
+| Claude desktop (Cowork and chat) | bundled in the plugin | the plugin | the built-in browser, then Claude in Chrome, then Playwright when the user has added it | tested | 2026-10-19 |
 | ChatGPT desktop | runs on Codex: `codex mcp add slingso --url https://agents.slingso.com/mcp`, then `codex mcp login slingso` (adding alone leaves it "Not logged in", with no tools) | Codex skills folder, from the release zip | the desktop app's browser | tested: the setup prompt alone installs and signs in | 2026-10-22 |
 | Codex CLI | `codex mcp add slingso --url https://agents.slingso.com/mcp`, then `codex mcp login slingso` | Codex skills folder, from the release zip | Playwright (`npx -y @playwright/mcp@0.0.83 --isolated` in its MCP settings) | tested | 2026-10-19 |
 | Gemini desktop | custom connector in Settings → Connectors | upload in Settings → Skills | the desktop app's browser | works, follows the skill loosely | 2026-10-19 |

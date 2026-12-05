@@ -77,11 +77,11 @@ Paste [prompts/setup.md](prompts/setup.md) into your assistant. It gives only wh
 claude mcp add --transport http --scope user slingso https://agents.slingso.com/mcp
 ```
 
-Run `/mcp` and sign in to Slingso. Optional, for `/slingso:check` and the other slash commands: `/plugin marketplace add bishts/slingso-skills`, then `/plugin install slingso@slingso`. Checks run in Playwright when it is one of your MCP servers (`claude mcp add playwright -- npx -y @playwright/mcp@0.0.83 --isolated`; it needs Node.js), else in Claude in Chrome, or you paste the answers.
+Run `/mcp` and sign in to Slingso. Optional, for `/slingso:check` and the other slash commands: `/plugin marketplace add bishts/slingso-skills`, then `/plugin install slingso@slingso`. Checks run in Claude in Chrome, else in Playwright when it is one of your MCP servers (`claude mcp add playwright -- npx -y @playwright/mcp@0.0.83 --isolated`; it needs Node.js), or you paste the answers.
 
 ### Claude desktop (Cowork and chat)
 
-Add `https://agents.slingso.com/mcp` as a custom connector and sign in (or paste the setup prompt). Checks run in the built-in browser, or in Playwright when it is one of your MCP servers.
+Add `https://agents.slingso.com/mcp` as a custom connector and sign in (or paste the setup prompt). Checks run in the built-in browser, else in Claude in Chrome, else in Playwright when it is one of your MCP servers.
 
 A skills folder (optional) needs only `skills/slingso` (the release zip); the command folders beside it are optional shortcuts.
 
