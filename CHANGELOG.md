@@ -3,6 +3,10 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.9 (2026-12-05)
+
+- A product card the page's tree shows without an address (Playwright shows Google's cards as buttons) has its link read from that element's `href`, so card links are kept in Playwright as well as in Claude in Chrome.
+
 ## 0.6.8 (2026-12-05)
 
 Needs the Slingso server that takes `browser` on `claim_work` and `links_unread` on a product row (deployed with this tag). That server sends back an ad row with no `ad_url`, null included.
