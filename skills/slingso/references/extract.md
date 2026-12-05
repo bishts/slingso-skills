@@ -53,11 +53,12 @@ A button or link that sends the shopper to shop ("Shop at …", "Find … on Ama
 
 ## Brands and stores: `entities`
 
-One entry per brand on a product row and per store named, once each: `{ name, kind, url, found }`.
+One entry per brand on a product row and per store named, once each: `{ name, kind, url, found }`, plus `reason` when found is `none`.
 
 - `kind`: `brand` or `store`.
 - `url`: its own site (the brand's site, the store's site). Never a reseller's or a marketplace's page for it. A brand that sells only through its parent's or group's own store: that store's site.
-- `found`: `answer` when the answer links it, `search` when you looked it up, `none` (with `url: null`) when there is no clean site.
+- `found`: `answer` when the answer links it, `search` when you looked it up, `none` (with `url: null`) when you searched and there is no clean site.
+- `reason`: with `none` only. What the search showed, in a few words ("only marketplace listings", "a different company", "no results"). `none` without it is sent back.
 
 Slingso already knows most names, so don't look everything up first:
 
@@ -65,7 +66,7 @@ Slingso already knows most names, so don't look everything up first:
 2. If `observations_create` rejects it with "new to Slingso: …", look up only the names it lists: a web search for the brand's or store's own site (no browser needed; prefer a tool with web search).
 3. Add their entries and send that row again, once.
 
-No web search here: send those names with `found: "none"`.
+`none` is what a search showed, never a way to skip one. Most brands and stores an answer names have a site: expect `none` to be rare. No web search here: `found: "none"`, `reason: "no search tool here"`.
 
 ## Places to buy
 

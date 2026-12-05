@@ -3,6 +3,13 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.11 (2026-12-05)
+
+Needs the Slingso server that takes `reason` on an `entities` entry (deployed with this tag). That server sends back an entry that says `found: "none"` without it.
+
+- A brand or store with no site is one the assistant searched for: `found: "none"` now carries `reason`, a few words on what the search showed. "none" was being sent without a search, so names an answer kept recommending never got their site.
+- Mocks: the new wording of `observations_create` and the stand-in entry's `reason`.
+
 ## 0.6.10 (2026-12-05)
 
 - Which browser a check uses, when the user names none: the assistant's built-in browser first, then its browser extension (Claude in Chrome), then Playwright, then a browser in the cloud. Playwright was first before.

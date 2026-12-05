@@ -73,7 +73,7 @@ A run can be hundreds of answers. Never hold them all.
 `observations_create` returns `accepted` and `rejected`, each rejection with its reason.
 
 - A row that doesn't fit the schema: fix that row from the answer you still hold and resend only the rejected rows, once. If it is rejected again, note it and move on.
-- "new to Slingso: …", "ad rows need `ad_url`" (null is not enough: read the tile's address from the page's accessibility tree) or "say whether the page showed ads": the row is sound; Slingso wants what it names. Look up only the names it lists, add them to `entities` (and the `ad_url`, and `ads_shown` as you saw it), and resend that row once ([extract.md](extract.md), "Brands and stores"). Not sure whether the page showed ads: open the question again and read to the end; never answer it from memory.
+- "new to Slingso: …", "found \"none\" needs `reason`" (search for each named site first; `none` only with what the search showed), "ad rows need `ad_url`" (null is not enough: read the tile's address from the page's accessibility tree) or "say whether the page showed ads": the row is sound; Slingso wants what it names. Look up only the names it lists, add them to `entities` (and the `ad_url`, and `ads_shown` as you saw it), and resend that row once ([extract.md](extract.md), "Brands and stores"). Not sure whether the page showed ads: open the question again and read to the end; never answer it from memory.
 - "already recorded in the run": skip it; it is stored.
 - Unknown scenario or an assistant the workspace doesn't monitor: drop the row; tell the user at the end.
 

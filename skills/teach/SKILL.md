@@ -4,7 +4,7 @@ description: "The Slingso teach command. Save a house rule in one sentence that 
 license: MIT
 compatibility: "Needs the Slingso core skill (slingso) and the Slingso MCP (https://agents.slingso.com/mcp). Checks in the assistant need a browser on the user's computer: the assistant's desktop app's built-in browser first, else its browser extension (e.g. Claude in Chrome), else Playwright (the @playwright/mcp server, when it is among the assistant's own MCP servers; it needs Node.js). Without one, checks can't be automated with good quality: answers are pasted, or Autopilot (Slingso checking for the user, from a prepaid balance) does the checking."
 metadata:
-  version: "0.6.10"
+  version: "0.6.11"
   author: Slingso
 ---
 
