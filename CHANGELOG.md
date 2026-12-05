@@ -3,6 +3,12 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.12 (2026-12-05)
+
+- An opened product card is read from its own panel: wait until the panel shows the product's name (up to 10 seconds), check it is the product clicked, read the seller link from the panel's part of the accessibility tree, close it and see it gone. A fixed two-second pause and a "links new since the click" script left most ChatGPT products without their link, and gave one product another's.
+- A card with no seller link is tried once more before it is named in `links_unread`.
+- On ChatGPT every "Open …" button in the answer is opened: a card and a picture carry the same label, and only opening tells them apart.
+
 ## 0.6.11 (2026-12-05)
 
 Needs the Slingso server that takes `reason` on an `entities` entry (deployed with this tag). That server sends back an entry that says `found: "none"` without it.
