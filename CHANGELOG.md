@@ -3,6 +3,16 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.15 (2026-12-05)
+
+No server change. The link rules of 0.6.8 to 0.6.12 rewritten, shorter, after two checks on them.
+
+- Links have their own section in the browser guide: four things that must come back (every address whole, every card and sponsored tile accounted for, unread said and never hidden, a seller's link from that product's own panel), each with its reason. How to read them is left to the assistant and its browser.
+- What was a rule about method (read the accessibility tree, never a script, wait ten seconds) is now three notes on what we have seen the tools do.
+- The check guide no longer repeats what a sent-back row's reason already says.
+- The paste route: whether an answer showed ads is read from the pasted text. The assistant was stopping to ask the user, and recorded nothing.
+- ChatGPT: where the temporary-chat address asks for a login, the question is asked in a fresh signed-out chat, and the row's notes say so.
+
 ## 0.6.14 (2026-12-05)
 
 Needs the Slingso server that takes `sources_read` (deployed with this tag). That server sends back a row with no cited source that does not say why.

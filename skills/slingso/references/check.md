@@ -43,7 +43,7 @@ Group the pairs by assistant. Each assistant gets its own fresh browser and its 
 1. Open a **new temporary chat** on that assistant (memory off, history off). One chat per query. Never reuse a chat: earlier turns change the answer.
 2. Paste `query` **exactly as written**. No persona, no context, no follow-up.
 3. Wait until the whole page finishes, including any product cards, sources and ads. Ads come last: go to the bottom of the page and wait until nothing new appears ([browser.md](browser.md)).
-4. Capture the answer's text as shown, in full (never summarised or shortened), every cited source (title, full link), the links behind the products, their cards and the ads, read whole from the page's accessibility tree ([browser.md](browser.md)), and whether the page showed ads. Never open an ad's link.
+4. Capture the answer's text as shown, in full (never summarised or shortened), every cited source (title, full link), the links behind the products, their cards and the ads, each read whole ([browser.md](browser.md), "Links"), and whether the page showed ads. Never open an ad's link.
 5. Extract per [extract.md](extract.md): the product rows in answer order, the claims on their rows, the key attributes conveyed, the brands and stores with their sites (`entities`), and every other field the contract lists. Facts only. Never add scores: the contract refuses them and the server computes every metric.
 6. Keep only this row:
 
@@ -73,7 +73,7 @@ A run can be hundreds of answers. Never hold them all.
 `observations_create` returns `accepted` and `rejected`, each rejection with its reason.
 
 - A row that doesn't fit the schema: fix that row from the answer you still hold and resend only the rejected rows, once. If it is rejected again, note it and move on.
-- "new to Slingso: …", "found \"none\" needs `reason`" (search for each named site first; `none` only with what the search showed), "products with no page" (look each one up on its maker's own site: `url` with `url_found: "search"`, or `url_found: "none"`), "ad rows need `ad_url`" (null is not enough: read the tile's address from the page's accessibility tree) or "say whether the page showed ads": the row is sound; Slingso wants what it names. Look up only the names it lists, add them to `entities` (and the `ad_url`, and `ads_shown` as you saw it), and resend that row once ([extract.md](extract.md), "Brands and stores"). Not sure whether the page showed ads: open the question again and read to the end; never answer it from memory.
+- The row is sound and Slingso wants something more on it ("new to Slingso: …", "found \"none\" needs `reason`", "products with no page", "ad rows need `ad_url`", "say whether the page showed ads"): the reason says exactly what and how. Do that for the names and rows it lists, nothing wider, and resend that row once ([extract.md](extract.md)). Not sure whether the page showed ads: open the question again and read to the end; never answer it from memory.
 - "already recorded in the run": skip it; it is stored.
 - Unknown scenario or an assistant the workspace doesn't monitor: drop the row; tell the user at the end.
 
