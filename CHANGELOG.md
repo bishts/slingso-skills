@@ -3,6 +3,13 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.16 (2026-12-07)
+
+No server change.
+
+- A check never goes through the screen. It drives the browser through the assistant's built-in browser, its maker's own extension (Claude in Chrome, the ChatGPT extension for Chrome) or Playwright, and never by controlling the computer or through anything that asks the system for a permission (screen recording, accessibility, audio). ChatGPT's desktop app, without its Chrome extension, was asking the user for screen and audio access.
+- Where the extension is missing, the assistant names it for the user to add, or offers the paste route or Autopilot, before any system prompt appears.
+
 ## 0.6.15 (2026-12-05)
 
 No server change. The link rules of 0.6.8 to 0.6.12 rewritten, shorter, after two checks on them.
