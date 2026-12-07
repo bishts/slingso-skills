@@ -1408,7 +1408,7 @@
     {
       "name": "observations_create",
       "title": "Record observations",
-      "description": "Record a batch of Monitor answers on your claimed run (lease_token from claim_work). Send each batch as you go, then call complete_run after the last one. Rejected rows come back with their reason. A row that sends extraction.entities is rejected while a brand or store on it is new to Slingso and has no entry, an ad row has no ad_url, or the row does not say whether the page showed ads (ads_shown): the reason names them; add them and send that row again.",
+      "description": "Record a batch of Monitor answers on your claimed run (lease_token from claim_work). Send each batch as you go, then call complete_run after the last one. Rejected rows come back with their reason. answer is the assistant's own text copied whole from the page: a row is rejected when it is retold (\"The answer says...\"), much shorter than this question's earlier answers (send it again unchanged when that is the page's whole answer), or shorter than when the row was first sent (a row sent again keeps its answer and sources). A row that sends extraction.entities is rejected while a brand or store on it is new to Slingso and has no entry, an ad row has no ad_url, or the row does not say whether the page showed ads (ads_shown): the reason names them; add them and send that row again.",
       "inputSchema": {
         "type": "object",
         "properties": {

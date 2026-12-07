@@ -6,9 +6,13 @@ Offer it once, after the schedule is set, only on a surface that can do it. Neve
 
 ## The task's prompt
 
-Use the same prompt everywhere:
+A scheduled run starts cold: no memory of this conversation, and often without this skill loaded. Everything it needs to find its way is in the prompt, so write the task with this prompt word for word, filling only the bracketed parts from `workspace_get`. Never write your own shorter version.
 
-> Run Slingso for workspace <code>: check what is due, then find the opportunities. Do not ask questions; use the defaults. At the end, post a three-line summary.
+> Run Slingso for workspace <code> (<brand>, <site>, <market> market): check what is due, then find the opportunities. Do not ask questions; use the defaults. At the end, post a three-line summary.
+>
+> How: Slingso is the MCP server named "slingso". Start by reading its guide (get_guide with no topic), then get_session, then read the guide topics check, browser, extract and opportunities, and follow them: they are the method, not this prompt. Use a browser on this computer through your own built-in browser or official browser extension, never screen control or a system permission. Ask each question exactly as the check plan gives it, in a new temporary chat per question, on the assistants the plan lists. Resume an open run rather than starting another, and finish every question before closing it. Never solve a captcha, sign in, or change any account setting: if an assistant blocks, skip it and say which one and why in the summary. If no browser is available or Slingso's tools are not loaded, do not improvise: find opportunities only if there are new recorded answers, leave the check due, and say so in the summary. Do not turn on Autopilot, choose a paid plan, or spend any balance.
+
+Name the task "Slingso check", or "Slingso check: <brand>" when the user has more than one workspace. Its day and time are the schedule's (`schedule.next_run_at_local`), never a time of your own.
 
 A scheduled run never asks the user anything. Every question's default is taken. Anything that needs a person (a decision, a missing fact) is left in the inbox.
 
@@ -16,7 +20,7 @@ A scheduled run never asks the user anything. Every question's default is taken.
 
 | Surface | How | Notes |
 |---|---|---|
-| Claude desktop app (Cowork) | a scheduled task, at the schedule's day and time (`schedule.next_run_at_local`) | the desktop must be on and online for the browser. If the surface lets you create the task, create it and show its name; if not, tell the user the three fields to fill: name "Slingso check", schedule, the prompt above |
+| Claude desktop app (Cowork) | a scheduled task, at the schedule's day and time (`schedule.next_run_at_local`) | the desktop must be on and online for the browser. If the surface lets you create the task, create it and show its name; if not, tell the user the three fields to fill: the name, the schedule, the prompt above |
 | Claude Code | a scheduled agent (routine) or the user's own cron calling `claude -p "<the prompt>"` | a check needs a browser tool (Claude in Chrome, else Playwright); without one the run can only find opportunities |
 | claude.ai web, mobile | no recurring browser run | the "Remind me" email covers it; the user says `slingso check` from a desktop when reminded |
 | Other CLI harnesses | the harness's own scheduler, if any | same prompt; same browser requirement |

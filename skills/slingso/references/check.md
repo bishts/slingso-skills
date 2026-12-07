@@ -51,7 +51,7 @@ Group the pairs by assistant. Each assistant gets its own fresh browser and its 
 1. Open a **new temporary chat** on that assistant (memory off, history off). One chat per query. Never reuse a chat: earlier turns change the answer.
 2. Paste `query` **exactly as written**. No persona, no context, no follow-up.
 3. Wait until the whole page finishes, including any product cards, sources and ads. Ads come last: go to the bottom of the page and wait until nothing new appears ([browser.md](browser.md)).
-4. Capture the answer's text as shown, in full (never summarised or shortened), every cited source (title, full link), the links behind the products, their cards and the ads, each read whole ([browser.md](browser.md), "Links"), and whether the page showed ads. Never open an ad's link.
+4. Capture the answer's text as shown, in full: copied from the page, never summarised, shortened or described ([browser.md](browser.md), "Capture"). With it, every cited source (title, full link), the links behind the products, their cards and the ads, each read whole ([browser.md](browser.md), "Links"), and whether the page showed ads. Never open an ad's link.
 5. Extract per [extract.md](extract.md): the product rows in answer order, the claims on their rows, the key attributes conveyed, the brands and stores with their sites (`entities`), and every other field the contract lists. Facts only. Never add scores: the contract refuses them and the server computes every metric.
 6. Keep only this row:
 
@@ -66,6 +66,7 @@ Group the pairs by assistant. Each assistant gets its own fresh browser and its 
    `captured_at` is the real time you read the answer. Not sure of it: leave it out.
 
 7. Let everything else go: page snapshots, screenshots, notes. Do not carry them into the next query.
+8. Close what you opened. A question's tab stays open only until its row is accepted (a row sent back may need the page again); then close it, before the next batch. A run never piles up tabs or windows on the user's computer: at most one batch's worth open at a time, and none left when the run ends.
 
 #### Chunking (long runs)
 
@@ -82,6 +83,8 @@ A run can be hundreds of answers. Never hold them all.
 
 - A row that doesn't fit the schema: fix that row from the answer you still hold and resend only the rejected rows, once. If it is rejected again, note it and move on.
 - The row is sound and Slingso wants something more on it ("new to Slingso: …", "found \"none\" needs `reason`", "products with no page", "ad rows need `ad_url`", "say whether the page showed ads"): the reason says exactly what and how. Do that for the names and rows it lists, nothing wider, and resend that row once ([extract.md](extract.md)). Not sure whether the page showed ads: open the question again and read to the end; never answer it from memory.
+- **A row sent again changes only what the reason named.** The same `answer` text, the same sources, the same products, plus the fix. Never shorten or rewrite the answer on the way back: Slingso compares it with the first send and returns a shorter one.
+- The answer is called retold or much shorter than usual: read it from the page again and send the page's own text. When it truly is the page's whole answer, send the row again unchanged; Slingso asks only once.
 - "already recorded in the run": skip it; it is stored.
 - Unknown scenario or an assistant the workspace doesn't monitor: drop the row; tell the user at the end.
 
@@ -89,7 +92,8 @@ A run can be hundreds of answers. Never hold them all.
 
 1. After the last accepted batch: `complete_run` with `lease_token`. It still closes a run that is short of the plan; Slingso records it as partial ("20 of 30 answers").
 2. Report in one or two lines: answers recorded out of planned, and any skipped with why ("20 of 30 answers. Gemini asked for a sign-in, so it was skipped."). Never say skipped pairs are still due: the next check asks the whole plan again.
-3. Ask one question: "Find your opportunities now, from everything recorded so far?" (default yes → [opportunities.md](opportunities.md)).
+3. Say what the numbers rest on, then ask, in the same message: "These 20 answers are recorded but not analysed yet. Find your opportunities from them now?" (default yes → [opportunities.md](opportunities.md), which says when the look is an early read). The check is not over until this is asked: never end on a summary alone.
+4. Until that look has run, anything you show from before is named as such: "From the last analysis (before this check): …". Never present an earlier analysis's opportunities or its reading of the brand as this check's results.
 
 ### Resume and interruptions
 

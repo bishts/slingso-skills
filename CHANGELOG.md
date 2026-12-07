@@ -3,6 +3,17 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.18 (2026-12-07)
+
+Needs the Slingso server that checks the answer's text (deployed with this tag). That server sends back a row whose answer is retold, much shorter than the question's earlier answers, or shorter than when the row was first sent.
+
+- The answer is copied from the page, never retold: the reason (Slingso measures the assistant's wording, not yours), one example of copied against retold, and a length check to run before sending. A check was recording summaries a fifth the length of the answers.
+- A row sent again changes only what the reason named: the same answer, sources and products. An answer was halved between the first send and the second.
+- A question's tab is closed once its row is accepted, so a run never piles up tabs on the user's computer.
+- After a check, the assistant says the new answers are not analysed yet and asks to find opportunities from them, in the same message. Anything shown from an earlier analysis is named as such. A check was ending on the last analysis's opportunities, shown as its own.
+- A scheduled task is written with one full prompt, word for word: the workspace with its brand, site and market, where the method is (the guide and its topics), the browser to use, and what never to do. A scheduled run starts with no memory of the conversation that made it, and an assistant had written its own short version.
+- Mocks: the new wording of `observations_create`.
+
 ## 0.6.17 (2026-12-07)
 
 No server change.

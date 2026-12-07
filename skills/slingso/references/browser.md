@@ -60,6 +60,14 @@ Market: an answer shows what the browser's location sees. The plan's `geo` is th
 
 ## Capture
 
+**The answer is copied, never retold.** Slingso measures the assistant's own wording about the brand; a retelling measures yours. Take the text from the page read, paragraph by paragraph and item by item, and send it as it stands.
+
+- On the page: "The Arlo 1.7L is the best all-round kettle. It boils a litre in about two minutes and keeps water warm for an hour. Also worth a look: the Brill Mini ($29) for small kitchens."
+- Copied (right): those same sentences.
+- Retold (wrong): "The answer says the Arlo 1.7L is the best all-round kettle and mentions a cheaper option." Shorter, in your voice, the price and the reasons gone.
+
+A check you can run before sending: your `answer` is about as long as the answer on the page. Under half: you retold it. Slingso sends such a row back.
+
 For each answer keep: the answer's text as shown, in full; each cited source (title, full link); the link behind each product and each ad; whether the page showed ads; and the time you read it. For a full check, extract per [extract.md](extract.md) straight away (see [check.md](check.md)), then let the page go.
 
 ## The paste route (no browser)
