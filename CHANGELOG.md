@@ -3,6 +3,14 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.19 (2026-12-07)
+
+Needs the Slingso server that serves and checks an opportunity's layout (deployed with this tag). That server sends back an opportunity laid out differently, saying what is missing.
+
+- An opportunity is laid out as the contract served with the analysis window says: a title within its limit, an opening sentence that is the whole opportunity in one line, then the labelled parts in bold, in order. Opportunities found in a user's assistant had drifted from labelled sections to undivided paragraphs, with titles up to 180 characters.
+- An early read is said on the basis line at the end, so the body opens with the move.
+- Mocks: the new wording of `artifacts_create`.
+
 ## 0.6.18 (2026-12-07)
 
 Needs the Slingso server that checks the answer's text (deployed with this tag). That server sends back a row whose answer is retold, much shorter than the question's earlier answers, or shorter than when the row was first sent.

@@ -1761,7 +1761,7 @@
     {
       "name": "artifacts_create",
       "title": "Create opportunities",
-      "description": "Write opportunities (or reports) from an analysis session (session_token from get_analysis_window). Every opportunity needs an action_dimension and its evidence (observation ids from the window, each with a quoted line).",
+      "description": "Write opportunities (or reports) from an analysis session (session_token from get_analysis_window). Every opportunity needs an action_dimension and its evidence (observation ids from the window, each with a quoted line). Lay each one out as the window's contract says (contract.opportunity.layout): a title of at most 120 characters, an opening sentence with the move and why, then the labelled parts in bold, in order. One that does not comes back with what is missing: fix it and send that item again.",
       "inputSchema": {
         "type": "object",
         "properties": {

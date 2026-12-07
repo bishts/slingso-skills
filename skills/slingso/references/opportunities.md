@@ -12,7 +12,7 @@
 1. `get_analysis_window` (page 1). Keep `session_token`, `contract`, `memory`, `readings` and `sufficiency`: only page 1 carries them. Each page also has answers as facts (`observations`: `id`, `scenario_id`, `provider`, what the answer said) and their queries (`scenarios`).
 2. Read every page (`page: 2` up to `pages`) before you reason.
 3. Nothing new (`observation_count` is 0 and `memory.pending_evidence` is empty): say "Nothing new since the last look.", `complete_analysis` with summary "nothing new", and offer `check` if it is due.
-3a. Too little to go on (`sufficiency.enough` is false: fewer than 100 new answers since the last analysis): before reasoning, tell the user in one line, from `sufficiency` (for example: "This would be an early read: 64 new answers since the last look; a full one needs 100."). Then ask: look now as an early read, or wait? Go ahead if they say so; a scheduled task goes ahead without asking. Below the bar, every opportunity's body opens with "Early read:", and its confidence stays low.
+3a. Too little to go on (`sufficiency.enough` is false: fewer than 100 new answers since the last analysis): before reasoning, tell the user in one line, from `sufficiency` (for example: "This would be an early read: 64 new answers since the last look; a full one needs 100."). Then ask: look now as an early read, or wait? Go ahead if they say so; a scheduled task goes ahead without asking. Below the bar, every opportunity's basis line (its last) opens with "Early read:", and its confidence stays low. The body still opens with the move.
 4. `artifacts_list` (`status: open`, `roots: true`): the open opportunities. Never propose one that is already open; if new evidence strengthens it, say so in your summary.
 5. Reason (the method below), then write the opportunities with `artifacts_create`, up to 25 per call:
 
@@ -33,9 +33,10 @@ Opportunities written here are recorded as found in your assistant; Slingso's ow
 ## What each opportunity carries
 
 - **One move, as a brief.** A title that says what to do. A body with what is happening, the evidence, the reasoning (why the assistants answer this way) and the move. The brand's team creates from it, so make it complete enough to act on without you.
+- **Its layout, from the contract.** `contract.opportunity.layout` gives the title's limit, the opening sentence and the labelled parts with what each holds. Follow it to the letter, every time: the same labels, in bold with a colon, each starting its own paragraph, in the contract's order. The opening sentence is the whole opportunity in one line (the move and why it matters); someone who reads nothing else still gets it. People scan an opportunity by its labels, and another assistant reading it later finds each part by them, with the evidence returned beside it. Slingso sends back one that is laid out differently, saying what is missing: fix that and send the item again, the content unchanged.
 - **Its evidence.** One or more `observation_id`s from the window, each with a short line quoted from that answer. The body names the assistant and the question too.
 - **Its kind** (`action_dimension`): something the brand publishes (`content`, `product`), a signal it earns (`reviews`, `editorial`, `community`, `creator`, `pr`), or a decision it makes (`price`, `distribution`, `promotion`).
-- **Its basis.** The body's last line names what it was drawn from, in `sufficiency`'s numbers: "Based on 10 answers from 1 check over 1 day." Slingso records the same basis on the opportunity itself.
+- **Its basis.** The body's last line names what it was drawn from, in `sufficiency`'s numbers: "Based on 10 answers from 1 check over 1 day." Below the bar: "Early read: based on 10 answers from 1 check over 1 day." Slingso records the same basis on the opportunity itself.
 - **Its priority** (`metadata.priority`). `high`: a wrong claim or an absence on a decision question, on more than one assistant. `medium`: one assistant, or an early-funnel gap. `low`: a single answer; call it a lead.
 
 ## Grounding
