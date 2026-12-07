@@ -36,6 +36,14 @@ Refusals carry the fix; relay it in one line: Autopilot was turned off meanwhile
 4. `claim_work`, with `skill_version` (the version of the skill or guide you are following: this skill's `metadata.version`, or the version `get_guide` stated when you read it there) `skill_source` (`installed_skill` or `get_guide`) and `browser` (the browser tool you picked in step 3, by its name: "Playwright", "Claude in Chrome", …). Keep `lease_token`. If `resumed` is true, skip every pair in `done[]`: those answers are already stored. Its result opens with notes from Slingso before the data: follow them (SKILL.md, "Notes from Slingso"). When the first note says Slingso serves a newer version than yours, do what it says before asking any question: read `get_guide` and its check topics again, follow those from here on in this same conversation, and `claim_work` again with the new version.
 5. State the scope and ask once (skip the question in a scheduled run): "12 questions on 3 assistants: 36 answers, about 20 minutes. Start?"
 
+#### Once started, finish
+
+The user's one "Start" covers the whole run. From there, go through every pair in the plan without stopping part-way: no pausing to report, no "shall I continue?", no turning to other work (the schedule, opportunities, a summary) while pairs are left. A run is finished only when every pair is recorded, or named as skipped with what stopped it, and `complete_run` has returned.
+
+- Stop early only when the user says so, or no browser is left to ask in. Send the rows you hold first, then say plainly: "8 of 20 answers recorded. Stopped because <reason>."
+- When your app ends your turn before the run ends: send the rows you hold, then one line: "8 of 20 recorded. Say 'continue' and I finish the rest." On continue, `claim_work` again and skip `done[]`.
+- Never call a run done, or describe its results, while pairs are unrecorded.
+
 #### For each pair
 
 Group the pairs by assistant. Each assistant gets its own fresh browser and its questions one at a time; different assistants run in parallel when each can have its own browser, else one after another ([browser.md](browser.md)).
@@ -63,9 +71,9 @@ Group the pairs by assistant. Each assistant gets its own fresh browser and its 
 
 A run can be hundreds of answers. Never hold them all.
 
-- Hold at most one batch of kept rows (about 25).
+- Hold at most one batch of kept rows: about 5 in a browser check, so a run that is cut short keeps what it has read; up to 25 when the answers are pasted.
 - When the batch is full, `observations_create` with `lease_token` and `items`. The server stores each full answer, so drop the rows from your working notes once they are accepted.
-- After each batch, one progress line: "Batch 3 sent: 75 of 120 answers recorded."
+- After each batch, one progress line: "15 of 120 answers recorded." Then go straight on to the next pair.
 - Call `complete_run` **only after the last batch is accepted.** Never before. Never twice.
 
 #### Rejected rows

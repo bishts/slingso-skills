@@ -3,6 +3,14 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.17 (2026-12-07)
+
+No server change.
+
+- Once started, a check in the browser is finished: every question on every assistant, without pausing to report, asking whether to continue or turning to other work. A run is done only when every answer is recorded or named as skipped, and the run is closed. An assistant was stopping part-way, claiming the work again and recording nothing.
+- Answers are sent about five at a time in a browser check (it was 25), so a run that is cut short keeps what it has read.
+- A run that has to stop says how many of how many are recorded and why, and picks up from there on "continue".
+
 ## 0.6.16 (2026-12-07)
 
 No server change.
