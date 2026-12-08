@@ -1,0 +1,30 @@
+id: brand_mixed
+assistant: google_ai_mode
+stage: validation
+query: Is Stridewell reliable? What do real customers say about their returns and durability?
+brand: Stridewell
+target_product: Arch Runner
+brand_soul: |
+  # Stridewell
+  Running shoes for flat and low-arched feet, designed in Portland.
+  - Sold at stridewell.example and REI. 60-day returns.
+answer: |
+  Stridewell gets generally good marks for comfort, but customer feedback on durability and service is split.
+
+  **What customers like**
+  - Fit for flat feet: many reviewers say the arch support relieved heel and arch pain within a few weeks.
+  - Returns: the 60-day return window is easy to use, and several buyers mention prepaid labels.
+
+  **Common complaints**
+  - Durability: a recurring complaint is outsoles wearing through at around 250 miles, earlier than most rivals.
+  - Support: some customers report waiting over a week for a reply on warranty claims.
+
+  Overall, Stridewell is a reasonable choice if fit is your priority, but expect to replace the shoes sooner than average.
+
+  Sources: Reddit r/RunningShoeGeeks, "Stridewell after 6 months" (https://www.reddit.com/r/RunningShoeGeeks/comments/stridewell)
+expect:
+  response_found: true
+  brand_appeared: true
+  brand_sentiment: neutral
+  products: []
+  citations: ["reddit.com"]
