@@ -101,7 +101,7 @@ A run can be hundreds of answers. Never hold them all.
 
 1. After the last accepted batch: `complete_run` with `lease_token`. It still closes a run that is short of the plan; Slingso records it as partial ("20 of 30 answers").
 2. Report in one or two lines: answers recorded out of planned, and any skipped with why ("20 of 30 answers. Gemini asked for a sign-in, so it was skipped."). Never say skipped pairs are still due: the next check asks the whole plan again.
-3. Say what the numbers rest on, then ask, in the same message: "These 20 answers are recorded but not analysed yet. Find your opportunities from them now?" (default yes → [opportunities.md](opportunities.md), which says when the look is an early read). The check is not over until this is asked: never end on a summary alone.
+3. Go straight on to find the opportunities from them ([opportunities.md](opportunities.md)): Slingso asks for it, so don't ask the user first. Say it in one line as you start: "20 answers recorded. Finding your opportunities from them now (an early read: 20 of the 100 a full one needs)." The check is over only when that look is done: never end on a summary alone.
 4. Until that look has run, anything you show from before is named as such: "From the last analysis (before this check): …". Never present an earlier analysis's opportunities or its reading of the brand as this check's results.
 
 ### Resume and interruptions

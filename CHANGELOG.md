@@ -3,6 +3,14 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.21 (2026-12-08)
+
+Needs the Slingso server that checks how a page was read (deployed with this tag): it sends back a ChatGPT page asked outside a temporary chat, ChatGPT links not read off its page, answers retold in other words, and (once) answers showing another market's prices.
+
+- Google AI Mode is read in a signed-out or private window only: a signed-in window answers for the profile's country and history, whatever the VPN says. With no private window, Google is skipped and said so. A check through a VPN to the US had Google answer with Indian prices and stores.
+- After a check, the assistant goes straight on to find the opportunities, saying when it is an early read, without asking first.
+- Mocks: the new wording of `observations_create`.
+
 ## 0.6.20 (2026-12-08)
 
 Needs the Slingso server that sends back answers a client wrote (deployed with this tag).
