@@ -19,6 +19,8 @@ Before the first query, confirm the browser tools are there. If none are: "I can
 
 ## Rules for every query
 
+- **Asked on the page, read from the page.** Every answer is the assistant's page's, in the browser. Never your own reply to the question, even when you are that assistant.
+
 - **A new temporary chat per query.** Memory off, history off. Never ask two queries in one chat.
 - **The query exactly as written.** No persona, no greeting, no follow-up, no "be concise".
 - **Wait for the whole page**, not only the answer: product cards, sources and ads included. Ads load last, below the answer. Scroll to the bottom and wait until nothing new appears for a few seconds, then read.

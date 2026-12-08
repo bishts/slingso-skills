@@ -4,7 +4,7 @@ description: "The Slingso review command. Go through the Slingso inbox, decide o
 license: MIT
 compatibility: "Needs the Slingso core skill (slingso) and the Slingso MCP (https://agents.slingso.com/mcp). Checks in the assistant need a browser on the user's computer: the assistant's desktop app's built-in browser first, else its browser extension (e.g. Claude in Chrome), else Playwright (the @playwright/mcp server, when it is among the assistant's own MCP servers; it needs Node.js). Without one, checks can't be automated with good quality: answers are pasted, or Autopilot (Slingso checking for the user, from a prepaid balance) does the checking."
 metadata:
-  version: "0.6.19"
+  version: "0.6.20"
   author: Slingso
 ---
 

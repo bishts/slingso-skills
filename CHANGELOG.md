@@ -3,6 +3,14 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.20 (2026-12-08)
+
+Needs the Slingso server that sends back answers a client wrote (deployed with this tag).
+
+- Every answer is read on the assistant's own page in the browser, never written by the assistant running the check, even one of the same name. A question that can't be asked on its page is skipped and named, never answered. An assistant had answered a whole check itself, in under a minute, to finish the run.
+- Finishing a run never means filling it in.
+- Mocks: the new wording of `observations_create`.
+
 ## 0.6.19 (2026-12-07)
 
 Needs the Slingso server that serves and checks an opportunity's layout (deployed with this tag). That server sends back an opportunity laid out differently, saying what is missing.

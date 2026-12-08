@@ -36,10 +36,19 @@ Refusals carry the fix; relay it in one line: Autopilot was turned off meanwhile
 4. `claim_work`, with `skill_version` (the version of the skill or guide you are following: this skill's `metadata.version`, or the version `get_guide` stated when you read it there) `skill_source` (`installed_skill` or `get_guide`) and `browser` (the browser tool you picked in step 3, by its name: "Playwright", "Claude in Chrome", …). Keep `lease_token`. If `resumed` is true, skip every pair in `done[]`: those answers are already stored. Its result opens with notes from Slingso before the data: follow them (SKILL.md, "Notes from Slingso"). When the first note says Slingso serves a newer version than yours, do what it says before asking any question: read `get_guide` and its check topics again, follow those from here on in this same conversation, and `claim_work` again with the new version.
 5. State the scope and ask once (skip the question in a scheduled run): "12 questions on 3 assistants: 36 answers, about 20 minutes. Start?"
 
+#### Every answer is read, never written
+
+A check records what the assistants show a shopper. Each answer comes from asking the question on that assistant's own page (chatgpt.com, Google, Gemini) in the browser and reading what the page shows. Never answer a question yourself, from what you know or from another answer, even when you are an assistant of the same name: your own reply is not what that page shows a shopper, in that market, today. Slingso cannot tell a written answer from a read one by looking, so this rests on you.
+
+- No browser, or a page you could not ask on: that question is skipped, named with what stopped you. Skipped is an honest result; a written answer is a false one and corrupts every number built on it.
+- Each answer is read on its own page. No answer borrows a sentence, a source or a product from another question's answer.
+- Speed is not the aim. A question takes as long as the page takes to finish loading and to read.
+
 #### Once started, finish
 
 The user's one "Start" covers the whole run. From there, go through every pair in the plan without stopping part-way: no pausing to report, no "shall I continue?", no turning to other work (the schedule, opportunities, a summary) while pairs are left. A run is finished only when every pair is recorded, or named as skipped with what stopped it, and `complete_run` has returned.
 
+- Finishing never means filling in: a question you could not ask on its page is skipped and named, never answered by you.
 - Stop early only when the user says so, or no browser is left to ask in. Send the rows you hold first, then say plainly: "8 of 20 answers recorded. Stopped because <reason>."
 - When your app ends your turn before the run ends: send the rows you hold, then one line: "8 of 20 recorded. Say 'continue' and I finish the rest." On continue, `claim_work` again and skip `done[]`.
 - Never call a run done, or describe its results, while pairs are unrecorded.
