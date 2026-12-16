@@ -387,7 +387,7 @@
     "One idea per opportunity.",
     "Before writing an opportunity, read the inbox's opportunities (open, done and dismissed, each with its questions, assistants, kind of fix and rival). A gap already there is never a new opportunity.",
     "Open: what's new about it (another assistant, more questions, a worse or better position) is a note on its thread.",
-    "Done: it is measured for 6 months from when it was done. What the answers show about it is a note. A new version of it (parent_id) only when the move itself must change: the answers haven't moved after several checks, or the gap came back.",
+    "Done: it is measured for 6 months from when it was done. The measurement watch already notes on its thread when the page is first cited or its questions move (its `measurement`: direction, baseline, latest, cited_by); never repeat those. Note only what it can't see. A new version of it (parent_id) only when the move itself must change: its measurement stays flat or down after several checks, or the gap came back.",
     "Dismissed: when the brand's reason rules out the gap, never raise it again. When the reason rules out only the fix, a different fix for the same gap may be offered once, as a new version of that thread. Dismissed with no reason, the gap is ruled out unless a rival newly wins it.",
     "A note says what changed, with the answers that show it; it makes no new recommendation and goes on a thread at most once per analysis.",
     "An assistant with no answers in the window is no data, never evidence that the brand is absent there.",

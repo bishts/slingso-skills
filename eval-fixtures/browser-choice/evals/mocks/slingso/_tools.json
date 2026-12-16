@@ -1659,7 +1659,7 @@
     {
       "name": "artifacts_list",
       "title": "List opportunities",
-      "description": "Opportunities (and reports), newest first, without bodies. An opportunity is open, done (with published_url when it went live) or dismissed, and says who found it (found_by: slingso or your_assistant). Each opportunity thread's row carries `thread`: its status, what it is about (questions, assistants, rival), its notes, and the brand's dismiss_reason, or done_at and measured_until. Read them all (no status filter) before an analysis writes anything: a gap already there is a note, not a new opportunity.",
+      "description": "Opportunities (and reports), newest first, without bodies. An opportunity is open, done (with published_url when it went live) or dismissed, and says who found it (found_by: slingso or your_assistant). Each opportunity thread's row carries `thread`: its status, what it is about (questions, assistants, rival), its notes, and the brand's dismiss_reason, or done_at, measured_until and measurement (what Slingso's watch last read: direction, baseline, latest, cited_by; its notes are on the thread). Read them all (no status filter) before an analysis writes anything: a gap already there is a note, not a new opportunity.",
       "inputSchema": {
         "type": "object",
         "properties": {

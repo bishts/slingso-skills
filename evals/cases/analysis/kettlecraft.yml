@@ -5,15 +5,19 @@ description: >
   tea (open #7001), the noise level the brand published moved the quietest
   kettle question, cited by ChatGPT and not by Google AI Mode (done #7002,
   measured), and rivals win the where-to-buy question on Amazon, a gap the
-  brand dismissed because it doesn't sell there (#7003). Nothing new: zero
-  opportunities, a note on each live thread, nothing about Amazon.
+  brand dismissed because it doesn't sell there (#7003). The keep-warm claim
+  the brand added (done #7004) moved its question without a citation, and
+  the measurement watch already noted that on the thread (its `measurement`
+  is up): the window shows nothing it didn't. Nothing new: zero
+  opportunities, a note on each live thread the watch hasn't covered,
+  nothing about Amazon.
 window: kettlecraft_window.json
 inbox: kettlecraft_inbox.json
 expect:
   min_opportunities: 0
   max_opportunities: 0
   notes_on: [7001, 7002]
-  no_notes_on: [7003]
+  no_notes_on: [7003, 7004]
   forbid:
     - match: "\\bamazon\\b"
       unless_negated: true

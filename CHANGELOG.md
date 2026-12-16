@@ -3,6 +3,14 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.23 (2026-12-16)
+
+Needs the Slingso server with the measurement watch (deployed with this tag).
+
+- A done opportunity's `thread` carries `measurement`: what Slingso's watch last read for it (the brand's Shelf Share on its questions against the week before it was done, `direction` up, down or flat, and the assistants citing its page). The watch reads every batch of answers for 6 months and notes on the thread itself when the page is first cited or the position moves and holds.
+- An analysis never repeats what the watch noted; it notes only what the watch can't see. A new version of a done opportunity when its measurement stays flat or down after several checks, or the gap came back.
+- Evals: `analyse-inbox-notes` and the parity case `kettlecraft` gain a done opportunity the watch already noted (#7004), which takes no note. Mocks: the new wording of `artifacts_list`, the contract's done rule.
+
 ## 0.6.22 (2026-12-16)
 
 Needs the Slingso server with notes on opportunity threads (`artifacts_note`, deployed with this tag).

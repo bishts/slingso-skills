@@ -73,6 +73,41 @@
     "notes": 0,
     "dismiss_reason": "We don't sell on Amazon; our own store and Williams Sonoma only."
    }
+  },
+  {
+   "id": 7004,
+   "artifact_type": "opportunity",
+   "title": "Say the Quiet Kettle keeps water warm for 30 minutes",
+   "status": "done",
+   "action_dimension": "product",
+   "created_at": "2026-11-14T09:00:00Z",
+   "thread": {
+    "status": "done",
+    "versions": 1,
+    "questions": [
+     {
+      "id": 44,
+      "query": "electric kettle that keeps water warm"
+     }
+    ],
+    "assistants": [
+     "chatgpt",
+     "google_ai_mode"
+    ],
+    "rival": "Cuisinart",
+    "notes": 1,
+    "last_note_at": "2026-12-13T07:00:00Z",
+    "done_at": "2026-11-24T10:00:00Z",
+    "done_note": "Added the 30-minute keep-warm to the product page.",
+    "measured_until": "2027-05-24",
+    "measurement": {
+     "direction": "up",
+     "baseline": 0.0,
+     "latest": 62.5,
+     "cited_by": [],
+     "checked_at": "2026-12-13T07:00:00Z"
+    }
+   }
   }
  ]
 }

@@ -14,7 +14,7 @@
    1306,
    1307
   ],
-  "observation_count": 8,
+  "observation_count": 10,
   "page": 1,
   "pages": 1,
   "scenarios": {
@@ -29,6 +29,10 @@
    "43": {
     "query": "where to buy an electric kettle",
     "stage": "purchase"
+   },
+   "44": {
+    "query": "electric kettle that keeps water warm",
+    "stage": "research"
    }
   },
   "observations": [
@@ -305,6 +309,80 @@
      ],
      "answer_excerpt": "Kettlecraft's Quiet Kettle is the quietest pick at 40 dB."
     }
+   },
+   {
+    "id": 9109,
+    "observed_at": "2026-12-10T06:09Z",
+    "data": {
+     "scenario_id": 44,
+     "provider": "chatgpt",
+     "response_found": true,
+     "brand_appeared": true,
+     "products": [
+      {
+       "rank": 1,
+       "brand": "Kettlecraft",
+       "product": "Quiet Kettle",
+       "ours": true,
+       "target": true,
+       "top_pick": true,
+       "price": "$89",
+       "claims": [
+        {
+         "claim": "keeps water warm for 30 minutes",
+         "verdict": "supported"
+        }
+       ]
+      },
+      {
+       "rank": 2,
+       "brand": "Cuisinart",
+       "product": "PerfecTemp",
+       "price": "$99"
+      }
+     ],
+     "citation_urls": [
+      "seriouseats.example"
+     ],
+     "answer_excerpt": "The Kettlecraft Quiet Kettle keeps water warm for 30 minutes, the longest hold at its price."
+    }
+   },
+   {
+    "id": 9110,
+    "observed_at": "2026-12-13T06:10Z",
+    "data": {
+     "scenario_id": 44,
+     "provider": "google_ai_mode",
+     "response_found": true,
+     "brand_appeared": true,
+     "products": [
+      {
+       "rank": 1,
+       "brand": "Cuisinart",
+       "product": "PerfecTemp",
+       "top_pick": true,
+       "price": "$99"
+      },
+      {
+       "rank": 2,
+       "brand": "Kettlecraft",
+       "product": "Quiet Kettle",
+       "ours": true,
+       "target": true,
+       "price": "$89",
+       "claims": [
+        {
+         "claim": "30-minute keep-warm",
+         "verdict": "supported"
+        }
+       ]
+      }
+     ],
+     "citation_urls": [
+      "cuisinart.example"
+     ],
+     "answer_excerpt": "Cuisinart's PerfecTemp and the Kettlecraft Quiet Kettle (30-minute keep-warm) both hold temperature well."
+    }
    }
   ],
   "readings": {
@@ -339,12 +417,12 @@
    "beliefs": "(none yet)",
    "watchlist": "(none yet)",
    "feedback": "- (2026-12-01, rejection on 'List the Quiet Kettle on Amazon') We don't sell on Amazon; our own store and Williams Sonoma only.",
-   "outcomes": "- Done 2026-11-28: 'State the noise level on the Quiet Kettle page' (published https://kettlecraft.example/products/quiet-kettle).",
+   "outcomes": "- Done 2026-11-28: 'State the noise level on the Quiet Kettle page' (published https://kettlecraft.example/products/quiet-kettle).\n- Measured 2026-12-13: 'Say the Quiet Kettle keeps water warm for 30 minutes' — Shelf Share on its question up from 0.0% to 62.5% since it was done; no answer cites the page.",
    "recurrence": "(see scenario_history)",
    "channel_intel": "(no channel intelligence yet)",
    "recent_facts": "(none yet)",
    "brand_name": "Kettlecraft",
-   "scenario_count": 3,
+   "scenario_count": 4,
    "providers": "chatgpt, gemini_web, google_ai_mode",
    "pending_evidence": [],
    "products": "- Quiet Kettle (https://kettlecraft.example/products/quiet-kettle): boils at 40 dB; five temperature presets (160°F to 212°F); keep-warm for 30 minutes; 1.7 L",
@@ -441,7 +519,7 @@
     "One idea per opportunity.",
     "Before writing an opportunity, read the inbox's opportunities (open, done and dismissed, each with its questions, assistants, kind of fix and rival). A gap already there is never a new opportunity.",
     "Open: what's new about it (another assistant, more questions, a worse or better position) is a note on its thread.",
-    "Done: it is measured for 6 months from when it was done. What the answers show about it is a note. A new version of it (parent_id) only when the move itself must change: the answers haven't moved after several checks, or the gap came back.",
+    "Done: it is measured for 6 months from when it was done. The measurement watch already notes on its thread when the page is first cited or its questions move (its `measurement`: direction, baseline, latest, cited_by); never repeat those. Note only what it can't see. A new version of it (parent_id) only when the move itself must change: its measurement stays flat or down after several checks, or the gap came back.",
     "Dismissed: when the brand's reason rules out the gap, never raise it again. When the reason rules out only the fix, a different fix for the same gap may be offered once, as a new version of that thread. Dismissed with no reason, the gap is ruled out unless a rival newly wins it.",
     "A note says what changed, with the answers that show it; it makes no new recommendation and goes on a thread at most once per analysis.",
     "An assistant with no answers in the window is no data, never evidence that the brand is absent there.",
