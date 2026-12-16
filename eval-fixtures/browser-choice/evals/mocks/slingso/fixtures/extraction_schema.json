@@ -90,7 +90,8 @@
             "answer",
             "search",
             "none"
-          ]
+          ],
+          "reason": "string, with found none only"
         },
         "note": "EVAL STAND-IN: the real schema is served by get_extraction_schema at runtime"
       },

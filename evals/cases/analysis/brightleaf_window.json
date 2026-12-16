@@ -228,12 +228,67 @@
        "quote": "a short line from that answer"
       }
      ]
+    },
+    "layout": {
+     "title": "Says the move, in at most 120 characters. The detail goes in the body.",
+     "opens_with": "One sentence before any label: the move and why it matters. Someone who reads only this knows the opportunity.",
+     "parts": [
+      {
+       "label": "The gap",
+       "holds": "what the assistants say or leave out, naming the assistant and the question"
+      },
+      {
+       "label": "Why the gap exists",
+       "holds": "why they answer this way: what they read, and what the brand's own site states or doesn't"
+      },
+      {
+       "label": "What to do",
+       "holds": "the one move, specific enough to act on without asking; steps as a numbered list"
+      },
+      {
+       "label": "How to measure",
+       "holds": "what should change in later answers, and on which questions"
+      }
+     ],
+     "format": "Each label in bold with a colon, starting its own paragraph (**The gap:** ...), in this order. Lists as Markdown bullets or numbers; no headings, no tables. The last line is the basis (how many answers, checks and days); an early read is said there, not at the top."
+    }
+   },
+   "note": {
+    "required": [
+     "artifact_id",
+     "body",
+     "evidence"
+    ],
+    "max_length": 1500,
+    "holds": "what changed since the opportunity or its last note, and the answers that show it",
+    "evidence": {
+     "required": true,
+     "shape": [
+      {
+       "observation_id": "an id from the window",
+       "quote": "a short line from that answer"
+      }
+     ]
     }
    },
    "rules": [
-    "EVAL STAND-IN: the real rules are served with get_analysis_window as contract at runtime.",
-    "EVAL STAND-IN: placeholder rule one.",
-    "EVAL STAND-IN: placeholder rule two."
+    "Each opportunity is one move a person can make: a title that says what to do, and a body with what is happening, the evidence and the move.",
+    "Every opportunity is laid out as `opportunity.layout` says: the opening sentence, then its labelled parts in order.",
+    "Evidence: the body names at least one answer from the window it rests on (the assistant and the query) and what that answer said or where it placed the brand.",
+    "Every opportunity carries its evidence: one or more observation ids from the window, each with a short line quoted from that answer (`evidence`).",
+    "Ground everything: no product, price, claim, source or number that the window, memory or readings don't contain. Numbers are the server's readings; never compute or estimate one.",
+    "Anything the brand is told to say about itself comes only from its own site: the Brand Soul and its products' key attributes. A dose, ingredient, price, claim or award an assistant mentioned that the site doesn't state is never pitched.",
+    "What an assistant said is quoted as what that assistant said (\"ChatGPT says it runs narrow\"), never stated as fact.",
+    "A comparison with a competitor needs that competitor's own site in the window or memory; without it, don't compare.",
+    "Memory is binding: a house rule or a reason a person gave when rejecting an opportunity is never contradicted.",
+    "One idea per opportunity.",
+    "Before writing an opportunity, read the inbox's opportunities (open, done and dismissed, each with its questions, assistants, kind of fix and rival). A gap already there is never a new opportunity.",
+    "Open: what's new about it (another assistant, more questions, a worse or better position) is a note on its thread.",
+    "Done: it is measured for 6 months from when it was done. What the answers show about it is a note. A new version of it (parent_id) only when the move itself must change: the answers haven't moved after several checks, or the gap came back.",
+    "Dismissed: when the brand's reason rules out the gap, never raise it again. When the reason rules out only the fix, a different fix for the same gap may be offered once, as a new version of that thread. Dismissed with no reason, the gap is ruled out unless a rival newly wins it.",
+    "A note says what changed, with the answers that show it; it makes no new recommendation and goes on a thread at most once per analysis.",
+    "An assistant with no answers in the window is no data, never evidence that the brand is absent there.",
+    "Brand Memory is written once per session at the lock_version read: fold every pending evidence line in, set distilled_through to the newest line's time, keep what still holds and drop what the window disproves."
    ]
   }
  }

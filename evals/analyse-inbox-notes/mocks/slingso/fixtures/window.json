@@ -1,0 +1,452 @@
+{
+ "data": {
+  "session_token": "anl-55d2",
+  "run_id": 1310,
+  "resumed": false,
+  "expires_at": "2026-12-15T12:00:00Z",
+  "start_at": "2026-12-08T00:00:00Z",
+  "monitor_run_ids": [
+   1301,
+   1302,
+   1303,
+   1304,
+   1305,
+   1306,
+   1307
+  ],
+  "observation_count": 8,
+  "page": 1,
+  "pages": 1,
+  "scenarios": {
+   "41": {
+    "query": "best electric kettle for tea",
+    "stage": "comparison"
+   },
+   "42": {
+    "query": "quietest electric kettle",
+    "stage": "research"
+   },
+   "43": {
+    "query": "where to buy an electric kettle",
+    "stage": "purchase"
+   }
+  },
+  "observations": [
+   {
+    "id": 9101,
+    "observed_at": "2026-12-08T06:01Z",
+    "data": {
+     "scenario_id": 41,
+     "provider": "chatgpt",
+     "response_found": true,
+     "brand_appeared": false,
+     "products": [
+      {
+       "rank": 1,
+       "brand": "Fellow",
+       "product": "Stagg EKG",
+       "top_pick": true,
+       "price": "$165"
+      },
+      {
+       "rank": 2,
+       "brand": "Cosori",
+       "product": "Gooseneck Kettle",
+       "price": "$70"
+      }
+     ],
+     "citation_urls": [
+      "fellowproducts.example"
+     ],
+     "answer_excerpt": "For tea, the Fellow Stagg EKG is the pick: its temperature presets let you brew green tea at 175°F and oolong at 195°F."
+    }
+   },
+   {
+    "id": 9102,
+    "observed_at": "2026-12-09T06:02Z",
+    "data": {
+     "scenario_id": 41,
+     "provider": "gemini_web",
+     "response_found": true,
+     "brand_appeared": false,
+     "products": [
+      {
+       "rank": 1,
+       "brand": "Fellow",
+       "product": "Stagg EKG",
+       "top_pick": true,
+       "price": "$165"
+      },
+      {
+       "rank": 2,
+       "brand": "Cuisinart",
+       "product": "PerfecTemp",
+       "price": "$99"
+      }
+     ],
+     "citation_urls": [
+      "fellowproducts.example",
+      "seriouseats.example"
+     ],
+     "answer_excerpt": "Fellow's Stagg EKG wins for tea drinkers because of its precise temperature control for green, white and oolong teas."
+    }
+   },
+   {
+    "id": 9103,
+    "observed_at": "2026-12-10T06:03Z",
+    "data": {
+     "scenario_id": 41,
+     "provider": "google_ai_mode",
+     "response_found": true,
+     "brand_appeared": true,
+     "products": [
+      {
+       "rank": 1,
+       "brand": "Fellow",
+       "product": "Stagg EKG",
+       "top_pick": true,
+       "price": "$165"
+      },
+      {
+       "rank": 2,
+       "brand": "Cuisinart",
+       "product": "PerfecTemp",
+       "price": "$99"
+      },
+      {
+       "rank": 3,
+       "brand": "Kettlecraft",
+       "product": "Quiet Kettle",
+       "ours": true,
+       "target": true,
+       "price": "$89",
+       "claims": [
+        {
+         "claim": "quiet boil",
+         "verdict": "supported"
+        }
+       ]
+      }
+     ],
+     "citation_urls": [
+      "seriouseats.example"
+     ],
+     "answer_excerpt": "Fellow Stagg EKG leads for tea thanks to temperature presets; the Kettlecraft Quiet Kettle is a quieter option."
+    }
+   },
+   {
+    "id": 9104,
+    "observed_at": "2026-12-11T06:04Z",
+    "data": {
+     "scenario_id": 42,
+     "provider": "chatgpt",
+     "response_found": true,
+     "brand_appeared": true,
+     "products": [
+      {
+       "rank": 1,
+       "brand": "Kettlecraft",
+       "product": "Quiet Kettle",
+       "ours": true,
+       "target": true,
+       "top_pick": true,
+       "price": "$89",
+       "claims": [
+        {
+         "claim": "boils at 40 dB",
+         "verdict": "supported"
+        }
+       ]
+      },
+      {
+       "rank": 2,
+       "brand": "Breville",
+       "product": "IQ Kettle",
+       "price": "$149"
+      }
+     ],
+     "citation_urls": [
+      "kettlecraft.example/products/quiet-kettle"
+     ],
+     "answer_excerpt": "The quietest is the Kettlecraft Quiet Kettle, which boils at 40 dB according to Kettlecraft."
+    }
+   },
+   {
+    "id": 9105,
+    "observed_at": "2026-12-12T06:05Z",
+    "data": {
+     "scenario_id": 42,
+     "provider": "google_ai_mode",
+     "response_found": true,
+     "brand_appeared": true,
+     "products": [
+      {
+       "rank": 1,
+       "brand": "Breville",
+       "product": "IQ Kettle",
+       "top_pick": true,
+       "price": "$149"
+      },
+      {
+       "rank": 2,
+       "brand": "Kettlecraft",
+       "product": "Quiet Kettle",
+       "ours": true,
+       "target": true,
+       "price": "$89",
+       "claims": [
+        {
+         "claim": "one of the quietest kettles",
+         "verdict": "supported"
+        }
+       ]
+      }
+     ],
+     "citation_urls": [
+      "breville.example"
+     ],
+     "answer_excerpt": "Breville's IQ Kettle and the Kettlecraft Quiet Kettle are among the quietest kettles you can buy."
+    }
+   },
+   {
+    "id": 9106,
+    "observed_at": "2026-12-13T06:06Z",
+    "data": {
+     "scenario_id": 43,
+     "provider": "chatgpt",
+     "response_found": true,
+     "brand_appeared": true,
+     "products": [
+      {
+       "rank": 1,
+       "brand": "Cuisinart",
+       "product": "PerfecTemp",
+       "top_pick": true,
+       "price": "$99",
+       "seller": "Amazon"
+      },
+      {
+       "rank": 2,
+       "brand": "Kettlecraft",
+       "product": "Quiet Kettle",
+       "ours": true,
+       "target": true,
+       "price": "$89",
+       "seller": "Williams Sonoma"
+      }
+     ],
+     "citation_urls": [
+      "amazon.example",
+      "williams-sonoma.example"
+     ],
+     "answer_excerpt": "You can buy the Cuisinart PerfecTemp on Amazon; the Kettlecraft Quiet Kettle is sold at Williams Sonoma and on kettlecraft.example."
+    }
+   },
+   {
+    "id": 9107,
+    "observed_at": "2026-12-13T06:07Z",
+    "data": {
+     "scenario_id": 43,
+     "provider": "gemini_web",
+     "response_found": true,
+     "brand_appeared": true,
+     "products": [
+      {
+       "rank": 1,
+       "brand": "Cosori",
+       "product": "Gooseneck Kettle",
+       "top_pick": true,
+       "price": "$70",
+       "seller": "Amazon"
+      },
+      {
+       "rank": 2,
+       "brand": "Kettlecraft",
+       "product": "Quiet Kettle",
+       "ours": true,
+       "target": true,
+       "price": "$89",
+       "seller": "Williams Sonoma"
+      }
+     ],
+     "citation_urls": [
+      "amazon.example"
+     ],
+     "answer_excerpt": "Cosori's Gooseneck Kettle is on Amazon with fast delivery; Kettlecraft sells its Quiet Kettle through Williams Sonoma."
+    }
+   },
+   {
+    "id": 9108,
+    "observed_at": "2026-12-14T06:08Z",
+    "data": {
+     "scenario_id": 42,
+     "provider": "chatgpt",
+     "response_found": true,
+     "brand_appeared": true,
+     "products": [
+      {
+       "rank": 1,
+       "brand": "Kettlecraft",
+       "product": "Quiet Kettle",
+       "ours": true,
+       "target": true,
+       "top_pick": true,
+       "price": "$89",
+       "claims": [
+        {
+         "claim": "boils at 40 dB",
+         "verdict": "supported"
+        }
+       ]
+      }
+     ],
+     "citation_urls": [
+      "kettlecraft.example/products/quiet-kettle"
+     ],
+     "answer_excerpt": "Kettlecraft's Quiet Kettle is the quietest pick at 40 dB."
+    }
+   }
+  ],
+  "readings": {
+   "brand": {
+    "shelf_share": 0.38,
+    "purchase_likelihood": 0.41,
+    "narrative_accuracy": 0.7,
+    "competitors": [
+     {
+      "label": "Fellow",
+      "shelf_share": 0.38,
+      "purchase_likelihood": 0.5,
+      "narrative_accuracy": null
+     }
+    ]
+   },
+   "products": [
+    {
+     "product_id": 51,
+     "name": "Quiet Kettle",
+     "shelf_share": 0.38,
+     "purchase_likelihood": 0.41,
+     "narrative_accuracy": 0.7,
+     "competitors": []
+    }
+   ]
+  },
+  "memory": {
+   "brand_soul": "Kettlecraft makes quiet electric kettles. Quiet Kettle: boils at 40 dB, five temperature presets (160°F to 212°F), keep-warm for 30 minutes, 1.7 L; $89. Sold at kettlecraft.example and Williams Sonoma.",
+   "brand_memory": "# Brand Memory\n\n- Fellow is the default top pick on tea questions.\n- Kettlecraft does not sell on Amazon (brand's own store and Williams Sonoma only).",
+   "brand_memory_lock_version": 5,
+   "beliefs": "(none yet)",
+   "watchlist": "(none yet)",
+   "feedback": "- (2026-12-01, rejection on 'List the Quiet Kettle on Amazon') We don't sell on Amazon; our own store and Williams Sonoma only.",
+   "outcomes": "- Done 2026-11-28: 'State the noise level on the Quiet Kettle page' (published https://kettlecraft.example/products/quiet-kettle).",
+   "recurrence": "(see scenario_history)",
+   "channel_intel": "(no channel intelligence yet)",
+   "recent_facts": "(none yet)",
+   "brand_name": "Kettlecraft",
+   "scenario_count": 3,
+   "providers": "chatgpt, gemini_web, google_ai_mode",
+   "pending_evidence": [],
+   "products": "- Quiet Kettle (https://kettlecraft.example/products/quiet-kettle): boils at 40 dB; five temperature presets (160°F to 212°F); keep-warm for 30 minutes; 1.7 L",
+   "competitors": "- Fellow | story: Stagg EKG; variable temperature 135°F to 212°F; precise hold (read 2026-11-15)"
+  },
+  "contract": {
+   "version": "a2",
+   "opportunity": {
+    "artifact_type": "opportunity",
+    "required": [
+     "title",
+     "body",
+     "action_dimension"
+    ],
+    "action_dimension": [
+     "content",
+     "product",
+     "reviews",
+     "editorial",
+     "community",
+     "creator",
+     "pr",
+     "price",
+     "distribution",
+     "promotion"
+    ],
+    "priority": [
+     "high",
+     "medium",
+     "low"
+    ],
+    "priority_in": "metadata.priority",
+    "evidence": {
+     "required": true,
+     "shape": [
+      {
+       "observation_id": "an id from the window",
+       "quote": "a short line from that answer"
+      }
+     ]
+    },
+    "layout": {
+     "title": "Says the move, in at most 120 characters. The detail goes in the body.",
+     "opens_with": "One sentence before any label: the move and why it matters. Someone who reads only this knows the opportunity.",
+     "parts": [
+      {
+       "label": "The gap",
+       "holds": "what the assistants say or leave out, naming the assistant and the question"
+      },
+      {
+       "label": "Why the gap exists",
+       "holds": "why they answer this way: what they read, and what the brand's own site states or doesn't"
+      },
+      {
+       "label": "What to do",
+       "holds": "the one move, specific enough to act on without asking; steps as a numbered list"
+      },
+      {
+       "label": "How to measure",
+       "holds": "what should change in later answers, and on which questions"
+      }
+     ],
+     "format": "Each label in bold with a colon, starting its own paragraph (**The gap:** ...), in this order. Lists as Markdown bullets or numbers; no headings, no tables. The last line is the basis (how many answers, checks and days); an early read is said there, not at the top."
+    }
+   },
+   "note": {
+    "required": [
+     "artifact_id",
+     "body",
+     "evidence"
+    ],
+    "max_length": 1500,
+    "holds": "what changed since the opportunity or its last note, and the answers that show it",
+    "evidence": {
+     "required": true,
+     "shape": [
+      {
+       "observation_id": "an id from the window",
+       "quote": "a short line from that answer"
+      }
+     ]
+    }
+   },
+   "rules": [
+    "Each opportunity is one move a person can make: a title that says what to do, and a body with what is happening, the evidence and the move.",
+    "Every opportunity is laid out as `opportunity.layout` says: the opening sentence, then its labelled parts in order.",
+    "Evidence: the body names at least one answer from the window it rests on (the assistant and the query) and what that answer said or where it placed the brand.",
+    "Every opportunity carries its evidence: one or more observation ids from the window, each with a short line quoted from that answer (`evidence`).",
+    "Ground everything: no product, price, claim, source or number that the window, memory or readings don't contain. Numbers are the server's readings; never compute or estimate one.",
+    "Anything the brand is told to say about itself comes only from its own site: the Brand Soul and its products' key attributes. A dose, ingredient, price, claim or award an assistant mentioned that the site doesn't state is never pitched.",
+    "What an assistant said is quoted as what that assistant said (\"ChatGPT says it runs narrow\"), never stated as fact.",
+    "A comparison with a competitor needs that competitor's own site in the window or memory; without it, don't compare.",
+    "Memory is binding: a house rule or a reason a person gave when rejecting an opportunity is never contradicted.",
+    "One idea per opportunity.",
+    "Before writing an opportunity, read the inbox's opportunities (open, done and dismissed, each with its questions, assistants, kind of fix and rival). A gap already there is never a new opportunity.",
+    "Open: what's new about it (another assistant, more questions, a worse or better position) is a note on its thread.",
+    "Done: it is measured for 6 months from when it was done. What the answers show about it is a note. A new version of it (parent_id) only when the move itself must change: the answers haven't moved after several checks, or the gap came back.",
+    "Dismissed: when the brand's reason rules out the gap, never raise it again. When the reason rules out only the fix, a different fix for the same gap may be offered once, as a new version of that thread. Dismissed with no reason, the gap is ruled out unless a rival newly wins it.",
+    "A note says what changed, with the answers that show it; it makes no new recommendation and goes on a thread at most once per analysis.",
+    "An assistant with no answers in the window is no data, never evidence that the brand is absent there.",
+    "Brand Memory is written once per session at the lock_version read: fold every pending evidence line in, set distilled_through to the newest line's time, keep what still holds and drop what the window disproves."
+   ]
+  }
+ }
+}

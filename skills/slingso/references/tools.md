@@ -61,6 +61,7 @@ Plan names: `diy_free` (Free), `diy_paid` (Starter), `diy_paid_autopilot` (Growt
 | `get_analysis_window` | opens the analysis session; `page?` (default 1), `limit?` (per page, default 25, max 50) | `session_token`, `run_id`, `observation_count`, `page`, `pages`, `scenarios` (`{id: {query, stage}}`), `observations[]` (facts: `id`, `observed_at`, `data`), and on page 1 only `sufficiency` (`responses`, `needed` (100), `enough`, `from`, `to`, `days`, `runs`, `missing[]`), `readings` (the window's numbers: `brand`, `products[]`, each with competitors), `contract` (what every opportunity and the Brand Memory write must meet) and `memory` (see below) |
 | `memory_read` | memory without a session | the same `memory` block |
 | `artifacts_create` | `{ session_token, items }` opportunities, each with `evidence` (`[{ observation_id, quote }]`) | per-item results |
+| `artifacts_note` | `{ session_token, artifact_id, body, evidence }` what the window adds to an opportunity already in the inbox; one per thread per session; never on a dismissed one | the note (on the thread; no email) |
 | `memory_update` | `{ session_token, items }` | per-item results; HTTP 409 when Brand Memory is stale |
 | `complete_analysis` | `{ session_token, summary? }`; advances the window, except with Autopilot on, where Slingso's own window stays put | the run, artifact count |
 
@@ -87,7 +88,7 @@ Plan names: `diy_free` (Free), `diy_paid` (Starter), `diy_paid_autopilot` (Growt
 | `threads_list` | `needs_you[]`, `recent[]` with unread comments and mentions |
 | `threads_get` | one thread: the opportunity and its messages, drafts included (type `draft`). `mark_read: false` to peek |
 | `threads_comment` | `body`, `mentions?`, `kind?`: `comment` (default) or `draft` (the full draft; posting is the hand-off). An ambiguous mention comes back with `candidates` |
-| `artifacts_list`, `artifacts_get` | filters: `artifact_type`, `status`, `dimension`, `roots`, `limit`. `artifacts_get` on an opportunity carries `evidence[]` (`observation_id`, `quote`, `assistant`, `query`). Every opportunity carries `found_by`: `slingso` or `your_assistant` |
+| `artifacts_list`, `artifacts_get` | filters: `artifact_type`, `status`, `dimension`, `roots`, `limit`. `artifacts_get` on an opportunity carries `evidence[]` (`observation_id`, `quote`, `assistant`, `query`). Every opportunity carries `found_by`: `slingso` or `your_assistant`, and an opportunity thread's row its `thread`: `status`, `questions`, `assistants`, `rival`, `notes`, and `dismiss_reason` or `done_at` and `measured_until` |
 | `artifacts_get_brief` | what a draft for this opportunity needs: the opportunity with its `evidence`, `thread` (drafts so far are its `draft` messages), `brand_soul`, `products[]` (`name`, `url`, `key_attributes`), `grounding` (the rules), `feedback` |
 | `artifacts_done` | `url?`, `note?`: the brand acted; with the URL it is published. A done one can add its URL later |
 | `artifacts_dismiss` | `reason?`: the brand won't do it; the reason teaches Slingso |

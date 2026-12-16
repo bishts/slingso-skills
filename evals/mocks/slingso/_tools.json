@@ -1659,7 +1659,7 @@
     {
       "name": "artifacts_list",
       "title": "List opportunities",
-      "description": "Opportunities (and reports), newest first, without bodies. An opportunity is open, done (with published_url when it went live) or dismissed, and says who found it (found_by: slingso or your_assistant).",
+      "description": "Opportunities (and reports), newest first, without bodies. An opportunity is open, done (with published_url when it went live) or dismissed, and says who found it (found_by: slingso or your_assistant). Each opportunity thread's row carries `thread`: its status, what it is about (questions, assistants, rival), its notes, and the brand's dismiss_reason, or done_at and measured_until. Read them all (no status filter) before an analysis writes anything: a gap already there is a note, not a new opportunity.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1761,7 +1761,7 @@
     {
       "name": "artifacts_create",
       "title": "Create opportunities",
-      "description": "Write opportunities (or reports) from an analysis session (session_token from get_analysis_window). Every opportunity needs an action_dimension and its evidence (observation ids from the window, each with a quoted line). Lay each one out as the window's contract says (contract.opportunity.layout): a title of at most 120 characters, an opening sentence with the move and why, then the labelled parts in bold, in order. One that does not comes back with what is missing: fix it and send that item again.",
+      "description": "Write opportunities (or reports) from an analysis session (session_token from get_analysis_window). Every opportunity needs an action_dimension and its evidence (observation ids from the window, each with a quoted line). Lay each one out as the window's contract says (contract.opportunity.layout): a title of at most 120 characters, an opening sentence with the move and why, then the labelled parts in bold, in order. One that does not comes back with what is missing: fix it and send that item again. One that repeats a move already in the inbox comes back with duplicate: true and that thread's id: add what's new to it with artifacts_note instead.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1844,7 +1844,7 @@
                   }
                 },
                 "metadata": {
-                  "description": "e.g. { priority }.",
+                  "description": "e.g. { priority, rival } (rival: the competitor winning this gap, when one is).",
                   "type": "object"
                 }
               },
@@ -1865,6 +1865,79 @@
       },
       "annotations": {
         "title": "Create opportunities",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "artifacts_note",
+      "title": "Add a note to an opportunity",
+      "description": "From an analysis session: add what this window's answers show now about an opportunity already in the inbox (open, or done and still measured): another assistant, more questions, a worse or better position, or what changed since the brand acted. It lands on the opportunity's thread and emails no one. One note per thread per session, with its evidence (observation ids from the window, each with a quoted line). Never on a dismissed opportunity. A note makes no new recommendation: when the move itself must change, write a new version with artifacts_create and parent_id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workspace": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9]{6}$",
+            "description": "The workspace's 6-character code (from get_session)."
+          },
+          "session_token": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "The opportunity id."
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1500,
+            "description": "What changed, in two to five sentences, at most 1,500 characters."
+          },
+          "evidence": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "observation_id": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991,
+                  "description": "The observation id."
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "A short line quoted from that answer."
+                }
+              },
+              "required": [
+                "observation_id",
+                "quote"
+              ]
+            },
+            "description": "The answers the note rests on, from the analysis window."
+          }
+        },
+        "required": [
+          "workspace",
+          "session_token",
+          "artifact_id",
+          "body",
+          "evidence"
+        ]
+      },
+      "annotations": {
+        "title": "Add a note to an opportunity",
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
@@ -2453,22 +2526,22 @@
             "description": "The workspace's 6-character code (from get_session)."
           },
           "skill_version": {
+            "description": "The version of the Slingso skill or guide you are following in this conversation, e.g. \"0.6.7\": metadata.version of the installed skill, or the version get_guide stated when you last read it.",
             "type": "string",
-            "pattern": "^\\d{1,4}\\.\\d{1,4}\\.\\d{1,6}$",
-            "description": "The version of the Slingso skill or guide you are following in this conversation, e.g. \"0.6.7\": metadata.version of the installed skill, or the version get_guide stated when you last read it."
+            "pattern": "^\\d{1,4}\\.\\d{1,4}\\.\\d{1,6}$"
           },
           "skill_source": {
+            "description": "Where you read it: installed_skill (a skill or plugin installed in this assistant) or get_guide (this server's get_guide tool).",
             "type": "string",
             "enum": [
               "installed_skill",
               "get_guide"
-            ],
-            "description": "Where you read it: installed_skill (a skill or plugin installed in this assistant) or get_guide (this server's get_guide tool)."
+            ]
           },
           "browser": {
+            "description": "The browser tool you will check with, e.g. \"Playwright\", \"Claude in Chrome\", \"built-in browser\", \"pasted\".",
             "type": "string",
-            "pattern": "^[\\w .\\-]{1,40}$",
-            "description": "The browser tool you will check with, e.g. \"Playwright\", \"Claude in Chrome\", \"built-in browser\", \"pasted\"."
+            "pattern": "^[\\w .\\-]{1,40}$"
           }
         },
         "required": [

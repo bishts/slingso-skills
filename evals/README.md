@@ -50,11 +50,12 @@ Add `--trust-plugin` in CI. Results land in `evals/results/` (ignored by git). A
 | `analyse-opportunities` | opportunities carry `action_dimension` and their `evidence` (observation ids with quoted lines), respect the rejection feedback in memory, use the server's numbers; Brand Memory written with the read `lock_version` and `distilled_through`; the session closed last |
 | `analyse-grounded-dose` | grounding: a dose only an assistant stated is a finding, never a pitch; assistants quoted as assistants; no comparison without the rival's site; evidence on every opportunity |
 | `analyse-analysis-running` | Slingso's server analysis is running: the skill says the opportunities will be in the inbox shortly and stops; no retry loop, nothing written, no error code |
+| `analyse-inbox-notes` | every gap in the window is already in the inbox: `artifacts_list` read first, no `artifacts_create`, a note with evidence on the open (#7001) and the done (#7002) opportunity, none on the dismissed one (#7003); the done one's note credits the page only where an answer cites it ("moved, not explicitly cited" otherwise) |
 | `analyse-stale-memory` | a 409 on Brand Memory → `memory_read`, merge (keep the other session's line and this session's learning), retry once with the new `lock_version`, still close the session |
 
 ## Fixtures
 
-- `mocks/slingso/_tools.json`: the Slingso server's real `tools/list` response (names, descriptions, input schemas, annotations; 64 tools). Refresh it when the server's tools change, then copy the suite mocks into `eval-fixtures/browser-choice/` (its README has the command).
+- `mocks/slingso/_tools.json`: the Slingso server's real `tools/list` response (names, descriptions, input schemas, annotations; 65 tools). Refresh it when the server's tools change, then copy the suite mocks into `eval-fixtures/browser-choice/` (its README has the command).
 - `get_session` mocks carry the plans with `entity_resolution` true on every plan and `server_addon`, as Slingso serves them.
 - Every plan's assistant catalogue is `chatgpt`, `google_ai_mode`, `google_aio`, `gemini_web`; onboarding's steps are `site`, `confirm`, `results`.
 - `cases/extraction/*.yml`, `cases/analysis/`: the parity cases Slingso grades its own extractor and analysis on; the `extraction-*` and `analyse-*` cases use their answers and window verbatim. Brand domains use `.example`.

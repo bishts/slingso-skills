@@ -3,6 +3,16 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.22 (2026-12-16)
+
+Needs the Slingso server with notes on opportunity threads (`artifacts_note`, deployed with this tag).
+
+- Before writing anything, an analysis reads the whole inbox (open, done and dismissed), each opportunity with what it is about (questions, assistants, kind of fix, rival) and where it stands. A gap already there is never a new opportunity: what the window adds to it goes on its thread as a note, with its evidence, and emails no one. An analysis had sent the same gap again as new because another assistant now said it, or because the position had worsened.
+- Done opportunities are measured for 6 months: what the answers show about one is a note, and an answer that moved without citing the brand's page is "moved, not explicitly cited". A new version only when the move itself must change.
+- Dismissed: a reason that rules out the gap ends it; one that rules out only the fix allows a different fix once, as a new version of that thread.
+- Telling the user: the new opportunities, then the notes, or "Nothing new to act on." first.
+- Evals: `analyse-inbox-notes` and the parity case `kettlecraft`. Mocks: `artifacts_note`, the new wording of `artifacts_list` and `artifacts_create`, and the contract's inbox rules.
+
 ## 0.6.21 (2026-12-08)
 
 Needs the Slingso server that checks how a page was read (deployed with this tag): it sends back a ChatGPT page asked outside a temporary chat, ChatGPT links not read off its page, answers retold in other words, and (once) answers showing another market's prices.
