@@ -20,7 +20,9 @@ One command for who the brand is up against: the pinned set and their intelligen
 - The pinned set with their numbers beside yours, one line each. A pending pin: "reading their site". A refused one: its reason, once, with the fix.
 - Brand intelligence: promotions and retailers, only what changed.
 - Ads a pinned brand ran (`intelligence.ads`): in AI answers on Starter (weekly); in AI answers, on Google and on Meta on Growth (daily). Each says where it ran (`surface`: the assistant, `google_ads` or `meta_ads`), the headline and offer, and where it sends the shopper. Newest first; say "no ads seen" only when asked. Without `ads`, the plan doesn't include them: don't mention ads unless asked.
+- Their Google and Meta ads on Growth (`intelligence.ad_libraries`): per platform, how many ads they run and how many are new this week, what their own ads promote and where they send shoppers, and who else advertises to their site ("other advertisers to their site": creators, affiliates). Lead with what changed; link an ad (`ad_url`) when the user wants to see it. Null: not read yet.
 - Product intelligence: price by seller, discounts, stock and rating for pinned competitor products, only what changed.
+- Ads run for a pinned competitor product (`ads` on its row): by its brand, a seller or a creator (`relation`), what they offered and where they send shoppers. A new ad or a new offer is a competitor's move: say what it is.
 - When asked how fresh it is: `captured_at`, and `next_update_at` for when it next changes (weekly on Starter, daily on Growth).
 - Unpinned brands that keep appearing: name up to three and offer one pin, default yes: "Pin Brand X?"
 

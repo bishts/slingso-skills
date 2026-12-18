@@ -3,6 +3,14 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.25 (2026-12-18)
+
+Needs the Slingso server that reads pinned brands' Google and Meta ad libraries (deployed with this tag).
+
+- On Growth, a pinned brand's intelligence carries `ad_libraries`: each platform's last read summed up (ads, their own, launched in the last 7 days, promotions, landing pages, campaigns, other advertisers to their site). A Google or Meta ad carries `relation` and `ad_url`.
+- A pinned competitor product's intelligence (in `competitors_list` and `products_get`) carries `ads`: the ads run for that product in the last 30 days, by anyone, of the plan's sources, each with `relation`.
+- `competitors.md` says how to tell the user; mocks carry the new wording of `competitors_list` and `products_get`.
+
 ## 0.6.24 (2026-12-18)
 
 Needs the Slingso server with competitive ad intelligence by plan (deployed with this tag).
