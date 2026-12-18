@@ -3,6 +3,13 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.24 (2026-12-18)
+
+Needs the Slingso server with competitive ad intelligence by plan (deployed with this tag).
+
+- A pinned brand's `intelligence.ads` follows the plan: the ads it runs in AI answers on Starter (weekly), and in AI answers, on Google and on Meta on Growth (daily), no longer Growth-only or beta. Each ad's `surface` says where it ran (the assistant, `google_ads` or `meta_ads`).
+- Mocks: the new wording of `competitors_list`.
+
 ## 0.6.23 (2026-12-16)
 
 Needs the Slingso server with the measurement watch (deployed with this tag).

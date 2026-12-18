@@ -4,7 +4,7 @@ description: "The opinionated AI Shopping Channel Manager for e-commerce brands,
 license: MIT
 compatibility: "Needs the Slingso MCP (https://agents.slingso.com/mcp). Checks in the assistant need a browser on the user's computer: the assistant's desktop app's built-in browser first, else its browser extension (e.g. Claude in Chrome), else Playwright (the @playwright/mcp server, when it is among the assistant's own MCP servers; it needs Node.js). Without one, checks can't be automated with good quality: answers are pasted, or Autopilot (Slingso checking for the user, from a prepaid balance) does the checking."
 metadata:
-  version: "0.6.23"
+  version: "0.6.24"
   author: Slingso
 ---
 
@@ -37,7 +37,7 @@ For the brand's products and its pinned rivals (up to 5 brands, and 5 rival prod
 - **Product:** what the answers say, and what each product's own page claims.
 - **Price:** the AI-quoted price (every plan) vs the price on the brand's own site (daily, every plan) and at its top 5 sellers (weekly, every plan), with discounts; for pinned rivals, Starter weekly, Growth daily on their site and weekly at their sellers.
 - **Place:** the retailers the answers name and where they send the shopper (every plan); the 5 sellers the answers name most for each product, each checked to sell that exact product (the brand's: every plan; pinned rivals': Starter and up); the retailers carrying each pinned brand (Starter weekly, Growth daily).
-- **Promotion:** deals the answers repeat (every plan); promotions on pinned brands' sites (Starter weekly, Growth daily); retailer discounts (as Price). The ads pinned brands run in AI answers: Growth, in beta.
+- **Promotion:** deals the answers repeat (every plan); promotions on pinned brands' sites (Starter weekly, Growth daily); retailer discounts (as Price). The ads pinned brands run: in AI answers on Starter (weekly); in AI answers, on Google and on Meta on Growth (daily).
 
 Comparing with other tools (Peec, Profound, Otterly, Rankscale, Writesonic, Evertune, Scrunch): match feature to feature from this list first, then price. Slingso covers ChatGPT, Google AI Mode, Google AI Overviews and Gemini on every plan.
 
@@ -61,7 +61,7 @@ Either way Slingso stores everything in the same record, so turning Autopilot on
 ## Start every session the same way
 
 1. Call `get_session`.
-2. Check the version (skip it when you read this from `get_guide`: it always matches). This skill is version `0.6.23` (the `metadata.version` above). If `loader_min_version` in the response is higher, or any response says a skill update is required, stop and tell the user: "Slingso needs a newer version of this skill. Update it, then ask again." Then point them to the right way for their surface (see [references/status.md](references/status.md)).
+2. Check the version (skip it when you read this from `get_guide`: it always matches). This skill is version `0.6.24` (the `metadata.version` above). If `loader_min_version` in the response is higher, or any response says a skill update is required, stop and tell the user: "Slingso needs a newer version of this skill. Update it, then ask again." Then point them to the right way for their surface (see [references/status.md](references/status.md)).
 3. Route:
 
 | `get_session` shows | Do |
