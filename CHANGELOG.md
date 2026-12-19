@@ -3,6 +3,14 @@
 Versions match `metadata.version` in `skills/slingso/SKILL.md`, the plugin's `version`
 and the release tag.
 
+## 0.6.26 (2026-12-19)
+
+Needs the Slingso server that places Google and Meta ads per read (deployed with this tag).
+
+- A pinned brand's ads come in the order to tell them: the ones still running first, then the newest. `competitors.md` says to keep that order.
+- On Google, every ad to a pinned brand's own site counts as its own (`relation: own`), whoever pays for it (its agency, its arm abroad); "other advertisers to their site" are now Meta creators and affiliates.
+- `competitors.md`: what each plan gets says Starter's AI-answer ads (weekly) and Growth's Google and Meta ads (daily), no longer "beta".
+
 ## 0.6.25 (2026-12-18)
 
 Needs the Slingso server that reads pinned brands' Google and Meta ad libraries (deployed with this tag).

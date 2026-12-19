@@ -19,7 +19,7 @@ One command for who the brand is up against: the pinned set and their intelligen
 
 - The pinned set with their numbers beside yours, one line each. A pending pin: "reading their site". A refused one: its reason, once, with the fix.
 - Brand intelligence: promotions and retailers, only what changed.
-- Ads a pinned brand ran (`intelligence.ads`): in AI answers on Starter (weekly); in AI answers, on Google and on Meta on Growth (daily). Each says where it ran (`surface`: the assistant, `google_ads` or `meta_ads`), the headline and offer, and where it sends the shopper. Newest first; say "no ads seen" only when asked. Without `ads`, the plan doesn't include them: don't mention ads unless asked.
+- Ads a pinned brand ran (`intelligence.ads`): in AI answers on Starter (weekly); in AI answers, on Google and on Meta on Growth (daily). Each says where it ran (`surface`: the assistant, `google_ads` or `meta_ads`), the headline and offer, and where it sends the shopper. In the order given: the ones still running first, then the newest; say "no ads seen" only when asked. Without `ads`, the plan doesn't include them: don't mention ads unless asked.
 - Their Google and Meta ads on Growth (`intelligence.ad_libraries`): per platform, how many ads they run and how many are new this week, what their own ads promote and where they send shoppers, and who else advertises to their site ("other advertisers to their site": creators, affiliates). Lead with what changed; link an ad (`ad_url`) when the user wants to see it. Null: not read yet.
 - Product intelligence: price by seller, discounts, stock and rating for pinned competitor products, only what changed.
 - Ads run for a pinned competitor product (`ads` on its row): by its brand, a seller or a creator (`relation`), what they offered and where they send shoppers. A new ad or a new offer is a competitor's move: say what it is.
@@ -89,7 +89,7 @@ Unpin: `competitors_list`, find it, `competitors_unpin`.
 
 - Every plan: Slingso places the link in the background (it reads the page once if it has to), merges it into the real brand or product, then pins it. The link wins: a site on another domain than the brand Slingso knows by that name is a different brand. Say "pending" plainly while it is pending; don't explain the mechanism unless asked.
 - Every plan: each pin is scored beside you (Shelf Share and Purchase Likelihood).
-- Starter and Growth, once read: a brand pin gets brand intelligence (its story, its retailers and its promotions), a product pin product intelligence (price on its own site and at its top 5 sellers, discounts, stock). Weekly on Starter; on Growth its site daily, its sellers weekly. Growth also gets the ads pinned brands run (beta).
+- Starter and Growth, once read: a brand pin gets brand intelligence (its story, its retailers and its promotions), a product pin product intelligence (price on its own site and at its top 5 sellers, discounts, stock). Weekly on Starter; on Growth its site daily, its sellers weekly. Starter also gets the ads pinned brands run in AI answers (weekly); Growth adds their Google and Meta ads (daily).
 
 Up to 5 brand pins per workspace and 5 product pins per product, on every plan. The error says so when a cap is hit.
 
